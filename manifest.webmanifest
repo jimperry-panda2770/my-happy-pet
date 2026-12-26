@@ -2,7 +2,7 @@
   "name": "My happy pet",
   "short_name": "Happy pet",
   "description": "A gentle virtual pet for young children.",
-  "id": "./",
+  "id": "/my-happy-pet/",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

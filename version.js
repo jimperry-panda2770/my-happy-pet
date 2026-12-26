@@ -1,11 +1,24 @@
-// The ONE file to change for every update: bump "version" and add a note at the TOP of the list.
-// People see the newest notes when an update is ready, and the whole list under Help.
+// The ONE file to change for every update: raise "version" and add a note at the TOP of the list. "main" is the one line people see first.
+// People see the newest note when an update is ready, and the whole list under Help > What's new.
 self.APP = {
   id: 'my-happy-pet',
-  version: '1.0.0',
-  // Where "Send with GitHub" goes. To use a Google Form instead, put its link here.
-  feedback: 'https://github.com/jimperry-panda2770/my-happy-pet/issues/new',
+  name: 'My happy pet',
+  version: '1.1.0',
+  url: 'https://jimperry-panda2770.github.io/my-happy-pet/',
+  // The address of the App Feedback script. It can only add feedback, never show it.
+  inbox: 'https://script.google.com/macros/s/AKfycbxWFeZYZ_jLXmRfDBljal0DpfrA0Yle0DkfC4VlBH9cVe7kCep90bylw1IdiAhgvQhCvg/exec',
+  // The page that lists all the apps. Credits links to it.
+  more: 'https://jimperry-panda2770.github.io/app-list/',
   notes: [
+    { version: '1.1.0', date: 'December 26, 2026', main: 'Six rooms to choose from, backups and star ratings.', items: [
+      'Six rooms for your pet: Sunny, Garden, Seaside, Bedtime, Snow and Fantastic. Tap the gear to pick one.',
+      'Grown-ups can send feedback with a star rating, right from the game. No account, name or email needed.',
+      'Grown-ups can save a backup of both pets, their hearts and presents, and bring it back on any phone.',
+      'Share the game with a link or a code to scan. This is in the grown-ups part.',
+      'Help for grown-ups has a search box, four text sizes, high contrast and a button that reads it aloud.',
+      'Credits, with a link to all of our apps.',
+      'The update message is shorter, shows which version you have, and doesn’t interrupt play.'
+    ] },
     { version: '1.0.0', date: 'December 25, 2026', items: [
       'My happy pet has its own home on the web.',
       'You can put it on your phone like any other app, and it works without the internet.',
