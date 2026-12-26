@@ -408,12 +408,12 @@ const TOPICS=[
 ['Wishes, hearts and presents',['When your pet wants something, a bubble shows a picture of it. If you wait, the right button wiggles. Granting a wish gives an extra heart. There is no wrong answer.','Five hearts earn a present. Open the Gifts menu to put it on your pet, and tap it again to take it off.','Pause has a setting for how often the pet asks for things: a lot, a little or never.']],
 ['The clock and sleep',['The clock shows your pet’s own day, which lasts about 16 minutes. Nap time is at 1:00 and bedtime is at 8:00. Time stops when the app is closed or paused.']],
 ['Games and puzzles',['Under Fun, Game sits you both in the recliner with a jumping game you can’t lose. Puzzle turns pictures of your own pet into jigsaws with 4, 9 or 16 pieces.']],
-['Rooms, sound and voice',['The gear on the home screen has six rooms, and separate volumes for game sounds and the voice. Pause has the same button.','The music note turns all sound on or off. Tap any message to hear it again.','The speaker button on this screen reads it in your phone’s own voice. To change that voice or its speed, use your phone’s text-to-speech settings.']],
+['Rooms, sound and voice',['The gear on the home screen has six rooms, and separate volumes for game sounds and the voice. Pause has the same button.','The music note turns all sound on or off. Tap any message to hear it again.','The letter A with sound waves on this screen reads it in your phone’s own voice. To change that voice or its speed, use your phone’s text-to-speech settings.']],
 ['Saving, backups and privacy',['Names, hearts, presents and settings are saved only on this device. There are no accounts, ads or tracking. Clearing the browser’s data erases the pets.','Text size and backup, in this part, can save a backup and bring it back on any phone.','If you send feedback, it includes your stars, your comment and the game’s version, but not your name or email.']],
 ['Installing and updates',['<button class="btn" type="button" data-do="install">Put it on your phone</button>','When there’s an update, a message says which version you have, which one is ready and the main change. It waits for the home screen or Pause, and installs only when you tap Update now.']]];
 ACTIONS.bighelp=()=>kitHelp(TOPICS);
 APP.invite='Try My happy pet, a gentle virtual pet for young children.';
-APP.thanks='With thanks to the makers of the Kokoro voice and the Fredoka font.';
+APP.thanks='With thanks to the makers of the Kokoro voice and the Fredoka font. Read aloud icon by Microsoft, from Fluent System Icons.';
 APP.busy=()=>(S.home&&!paused)||!$('tour').hidden||KS.open;
 let pend=false;APP.waiting=()=>{pend=true};const nudge=()=>{if(pend){pend=false;banner()}};
 addEventListener('resize',place);$('tour').addEventListener('keydown',e=>{if(e.key=='Escape')tourEnd()});
