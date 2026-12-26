@@ -1,0 +1,33 @@
+{
+  "name": "My happy pet",
+  "short_name": "Happy pet",
+  "description": "A gentle virtual pet for young children.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#62cbc6",
+  "theme_color": "#62cbc6",
+  "categories": [
+    "kids",
+    "games"
+  ],
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
