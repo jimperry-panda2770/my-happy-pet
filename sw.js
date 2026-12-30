@@ -1,7 +1,7 @@
 /* Keeps the app on the device so it opens without the internet. A new version waits until the person says Update. */
 importScripts('version.js');
 const PREFIX='my-happy-pet-',CACHE=PREFIX+self.APP.version;
-const FILES=["./", "index.html", "version.js", "working.js", "saves.js", "working.css", "kit.js", "kit.css", "game.js", "qr.svg", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable.png", "fredoka-500.woff2", "fredoka-600.woff2"];
+const FILES=["./", "index.html", "version.js", "working.js", "saves.js", "working.css", "vote.js", "vote.css", "kit.js", "kit.css", "game.js", "qr.svg", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable.png", "fredoka-500.woff2", "fredoka-600.woff2"];
 // The recorded voices are large and rarely change, so they're kept apart and stay through updates.
 // If a voice file ever changes, raise the number in VOICE_NO, or people will keep the old one.
 const VOICE_NO = 1, VOICE = PREFIX + 'voice-' + VOICE_NO, VOICES = ['voice-common.json', 'voice-bella.json', 'voice-stella.json', 'voice-pinto.json', 'voice-mittens.json', 'voice-biscuit.json', 'voice-your-kitty.json', 'voice-your-puppy.json'];
