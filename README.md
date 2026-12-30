@@ -17,6 +17,8 @@ It is a plain web page with no build step, accounts, ads or tracking. Progress i
 
 People who have the app then see which version is ready and its one-line `main` note. If the version is not changed, they keep the old copy.
 
+The recorded voices are kept on the phone apart from the app, so an update doesn’t download them again. If a voice file changes, also raise `VOICE_NO` in `sw.js`.
+
 ## Feedback
 
 The grown-ups part (Help, then For grown-ups) sends stars and comments to the private App Feedback script, whose address is in `version.js`.
@@ -29,6 +31,7 @@ The grown-ups part (Help, then For grown-ups) sends stars and comments to the pr
 | `game.js` | The pets, games, saving, rooms and backups |
 | `kit.js`, `kit.css` | Parts shared with the other apps: help, feedback, updates, sharing, read aloud |
 | `version.js` | Version number, what's-new notes and web addresses |
+| `saves.js` | Warns when saving fails, and keeps a copy of a damaged save. The same in every app that has it |
 | `sw.js` | Offline play and updates |
 | `voice-*.json` | Recorded voice, one file per pet name |
 | `manifest.webmanifest`, `icon-*.png` | Home screen name and icon |

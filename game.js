@@ -101,7 +101,7 @@ const IC={
 /* ---- saved state ---- */
 const fresh=k=>({name:'',fur:0,got:0,wear:-1,p:0,mess:0,tum:0});
 let S={cur:'cat',home:false,sound:true,menu:'food',vg:70,vv:70,size:3,toured:false,t:8,napped:-1,often:'some',cat:fresh(),dog:fresh()};
-const KEY='happy-pet-1',save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const KEY='happy-pet-1',save=()=>Saves.write(KEY,JSON.stringify(S));
 const P=()=>S[S.cur],nm=()=>P().name.trim()||DEF[S.cur],Z='\u200b',name=()=>Z+nm()+Z,plain=t=>t.replaceAll(Z,'');
 
 /* ---- sound, all made in code ---- */
@@ -409,7 +409,7 @@ const TOPICS=[
 ['The clock and sleep',['The clock shows your pet’s own day, which lasts about 16 minutes. Nap time is at 1:00 and bedtime is at 8:00. Time stops when the app is closed or paused.']],
 ['Games and puzzles',['Under Fun, Game sits you both in the recliner with a jumping game you can’t lose. Puzzle turns pictures of your own pet into jigsaws with 4, 9 or 16 pieces.']],
 ['Rooms, sound and voice',['The gear on the home screen has six rooms, and separate volumes for game sounds and the voice. Pause has the same button.','The music note turns all sound on or off. Tap any message to hear it again.','The letter A with sound waves on this screen reads it in your phone’s own voice. To change that voice or its speed, use your phone’s text-to-speech settings.']],
-['Saving, backups and privacy',['Names, hearts, presents and settings are saved only on this device. There are no accounts, ads or tracking. Clearing the browser’s data erases the pets.','Text size and backup, in this part, can save a backup and bring it back on any phone.','If you send feedback, it includes your stars, your comment and the game’s version, but not your name or email.']],
+['Saving, backups and privacy',['Names, hearts, presents and settings are saved only on this device. There are no accounts, ads or tracking. Clearing the browser’s data erases the pets.','Text size and backup, in this part, can save a backup and bring it back on any phone.','If you send feedback, it includes your stars, your comment, the game’s version and a random number that stays the same for this game on this phone. It doesn’t include your name or email.']],
 ['Installing and updates',['<button class="btn" type="button" data-do="install">Put it on your phone</button>','When there’s an update, a message says which version you have, which one is ready and the main change. It waits for the home screen or Pause, and installs only when you tap Update now.']]];
 ACTIONS.bighelp=()=>kitHelp(TOPICS);
 APP.invite='Try My happy pet, a gentle virtual pet for young children.';
@@ -424,7 +424,7 @@ function arrive(){const m=location.hash.match(/^#pets=([\w-]+)$/);if(!m)return n
 /* only known fields and sensible values get in, from the old link or from a backup */
 function take(o){const n=(v,a,b,z)=>Number.isInteger(v)&&v>=a&&v<=b?v:z,one=q=>{const got=n(q?.got,0,WEAR.length,0);return{...fresh(),name:String(q?.name??'').replace(/[<>&\u200b]/g,'').slice(0,14),fur:n(q?.fur,0,2,0),got,wear:n(q?.wear,-1,got-1,-1),p:n(q?.p,0,5,0),mess:n(q?.mess,0,3,0)}};
   return{cur:o.cur=='dog'?'dog':'cat',toured:!!o.toured,cat:one(o.cat),dog:one(o.dog),vg:n(o.vg,0,100,70),vv:n(o.vv,0,100,70),size:n(o.size,2,4,3),sound:o.sound!==false,often:['lots','some','none'].includes(o.often)?o.often:'some',t:typeof o.t=='number'&&o.t>=0&&o.t<1e7?o.t:8,napped:n(o.napped,-1,1e6,-1)}}
-function start(){let s=null;try{s=JSON.parse(localStorage.getItem(KEY))}catch{}
+function start(){let s=Saves.read(KEY,x=>x?.cat&&x.dog);
  const from=arrive(),kept=s&&(s.cat?.got||s.dog?.got||s.cat?.p||s.dog?.p||s.cat?.name||s.dog?.name);if(from&&!kept)s=from;
  if(s?.cat&&s?.dog)S={...S,...s,cat:{...fresh(),...s.cat},dog:{...fresh(),...s.dog}};S.home?home(false):choose();if(!S.toured)tour(-1);const was=S.ver;delete S.ver;delete S.was;delete S.told;save();L=cleanLook(store.get('look'));paint();startUpdates(was)}
 start();
