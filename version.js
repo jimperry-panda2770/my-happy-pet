@@ -3,13 +3,16 @@
 self.APP = {
   id: 'my-happy-pet',
   name: 'My happy pet',
-  version: '1.1.4',
+  version: '1.2.0',
   url: 'https://jimperry-panda2770.github.io/my-happy-pet/',
   // The address of the App Feedback script. It can only add feedback, never show it.
   inbox: 'https://script.google.com/macros/s/AKfycbxWFeZYZ_jLXmRfDBljal0DpfrA0Yle0DkfC4VlBH9cVe7kCep90bylw1IdiAhgvQhCvg/exec',
   // The page that lists all the apps. The menu and About this app link to it.
   more: 'https://jimperry-panda2770.github.io/app-list/',
   notes: [
+    { version: '1.2.0', date: 'December 29, 2026', main: 'Feedback has a plain Comment choice.', items: [
+      'Under Feedback, choose Comment when it isn’t an idea, a problem or a question.'
+    ] },
     { version: '1.1.4', date: 'December 29, 2026', main: 'Smaller updates, and a warning if your phone can’t save.', items: [
       'Updates no longer download all the voices again.',
       'A warning shows if your phone can’t save. Before, you weren’t told.',
