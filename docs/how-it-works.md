@@ -69,7 +69,7 @@ Any change to a file people download needs a higher version. Otherwise it never 
 
 `snapshot.js` covers everything that isn't marked `data-safe`. The game's screens are marked, because they hold only its own words and drawings. A pet's name is the only thing a child types. `cover()` in `game.js` marks each part that shows one `data-private`, and boxes to type in are always drawn empty. **A new place that shows a name has to call `cover()` too.** `standards.spec.js` looks for a made-up name on every screen.
 
-The kit draws every shape of the pet, also ones inside a part that is hidden, such as mud. `APP.picture` leaves those out.
+The kit draws every shape of the pet, also ones inside a part that is hidden, such as mud. `APP.picture` leaves those out. It leaves Pause out too, so the picture shows the room behind it.
 
 ## How it differs from the template
 
