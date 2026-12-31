@@ -3,7 +3,7 @@
 self.APP = {
   id: 'my-happy-pet',
   name: 'My happy pet',
-  version: '1.4.1',
+  version: '1.4.2',
   url: 'https://jimperry-panda2770.github.io/my-happy-pet/',
   // The address of the App Feedback script. It adds feedback and votes, and gives back only the ideas chosen for the voting list.
   inbox: 'https://script.google.com/macros/s/AKfycbxWFeZYZ_jLXmRfDBljal0DpfrA0Yle0DkfC4VlBH9cVe7kCep90bylw1IdiAhgvQhCvg/exec',
@@ -15,6 +15,10 @@ self.APP = {
   // These need the grown-ups question. Feedback doesn't, so children can use it too.
   grownUps: { actions: ['vote', 'share', 'sharelink', 'apps', 'install', 'grownset', 'bksave'], text: 'This part has voting, sharing, backups and help for grown-ups.' },
   notes: [
+    { version: '1.4.2', date: 'December 31, 2026', main: 'From Pause, the picture in Feedback shows your game.', items: [
+      'When you send feedback from Pause and add a picture, it shows your pet’s room instead of the Pause screen.',
+      'Your pet’s name is still covered, and it still goes only if you tick its box.'
+    ] },
     { version: '1.4.1', date: 'December 31, 2026', main: 'Presents no longer cover buttons, and damaged pets are repaired.', items: [
       'A present no longer covers the Food buttons on small phones, or with a phone on its side.',
       'On the smallest phones, Pause no longer covers the hearts.',

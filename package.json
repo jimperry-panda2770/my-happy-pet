@@ -1,6 +1,6 @@
 {
   "name": "my-happy-pet",
-  "version": "1.4.1",
+  "version": "1.4.2",
   "private": true,
   "description": "Checks and tests for My happy pet. The game itself needs none of this.",
   "engines": {
