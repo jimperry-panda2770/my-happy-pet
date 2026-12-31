@@ -7,16 +7,35 @@ Use these headings when they apply: Added, Changed, Fixed, Removed, Security, **
 
 Versions up to 1.3.0 were copied from `version.js` when this file was started.
 
-## [1.3.1] - 2026-12-30
+## [1.4.1] - 2026-12-31
 
 ### Fixed
 - A present that is waiting no longer lies over the Food buttons on small phones, or with a phone on its side.
-- At 320 pixels wide, Help and Rooms and sound no longer cover "Choose your pet", and Pause no longer covers the hearts.
-- Room names fit their tiles with large words: two in a row instead of three.
-- Headings that open, and the litter box or grass, are at least 44 pixels tall.
+- At 320 pixels wide, Pause no longer covers the hearts.
+- The litter box or grass is at least 44 pixels tall.
 
 ### Saved data
 - No change to what is stored. When the game opens, `mend()` checks the save on the device with the same rules as a backup. A part that makes no sense gets its starting value. Everything else stays as it was, also parts this version doesn't know. Before, a damaged part could leave the game stuck.
+
+## [1.4.0] - 2026-12-30
+
+### Added
+- The phone's Back button, with `back.js`. It pauses the game, closes what is open, and goes back a step in a puzzle or the walkthrough. Leaving takes a second press.
+- Feedback on every screen and on Pause, without the grown-ups question. Voting, sharing, backups and links still need it.
+- Details with feedback: the screen, room, menus, text size, sound, and how often the pet asks. Shown first, and can be unticked. Never anything about the pets.
+- An optional picture of the screen with feedback, with `snapshot.js`. A name someone typed is covered.
+- System, Light and Dark for the menus, Pause and the walkthrough.
+
+### Changed
+- The game uses the shared kit 2.2.1, without changes. `names.js` lists what it uses, and `menus.css` holds the colors of the menus. `olderKit` is gone.
+- Read aloud uses only voices stored on the phone, and hides when there are none. The recorded voice is the same.
+
+### Fixed
+- Help and Rooms and sound covered the ends of "Choose your pet" on the smallest phones.
+- Room names ran past their tiles with the largest words.
+
+### Saved data
+- `my-happy-pet.look` has one more part, `mode`: `auto`, `light` or `dark`. Without it, the game uses System. Nothing else changed, and the older version can still read it.
 
 ## [1.3.0] - 2026-12-30
 

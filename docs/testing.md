@@ -23,6 +23,7 @@ There is no build, so "production build" means: serve the real files in a folder
 | File | Covers |
 | --- | --- |
 | `game.spec.js` | Choosing a pet, everything there is to do with it, wishes, hearts, presents, puzzles, the TV game, the clock, the walkthrough, settings, the grown-ups question, Help and sharing |
+| `standards.spec.js` | The Back button, System, Light and Dark, Feedback on every screen, the picture for feedback, and names that are used twice on the page |
 | `data.spec.js` | Saved pets, damage, backups, pets brought over by the old link, full storage |
 | `feedback.spec.js` | Feedback, with a pretend answer, and exactly what is sent |
 | `vote.spec.js` | Voting on ideas, with a pretend list |
@@ -60,6 +61,8 @@ Try these on a real phone after changing `sw.js`, the manifest or icons:
 - [ ] Publish a small update: the message shows, **Later** and **Update now** both work, and saved information is still there
 - [ ] Save a backup file, and bring it back on another phone
 - [ ] The recorded voice, the purr and the bark, also without a signal
+- [ ] The Back button: in the room, on Pause, in a puzzle and in a menu
+- [ ] Feedback with a picture of the screen
 - [ ] Rubbing the pet, and dragging puzzle pieces, with a child's finger
 - [ ] Read aloud, with TalkBack turned on as well
 - [ ] The phone's own largest text size

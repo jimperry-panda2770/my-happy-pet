@@ -14,7 +14,7 @@ The recorded voices are kept on the phone apart from the app, so an update doesn
 
 ## Feedback
 
-The grown-ups part (Help, then For grown-ups) sends stars and comments to the private App Feedback script, whose address is in `version.js`.
+The speech bubble on every screen, and Feedback on Pause, send stars and comments to the private App Feedback script, whose address is in `version.js`.
 
 ## Files
 
@@ -22,7 +22,8 @@ The grown-ups part (Help, then For grown-ups) sends stars and comments to the pr
 | --- | --- |
 | `index.html` | The screens and their looks |
 | `game.js` | The pets, games, saving, rooms and backups |
-| `kit.js`, `kit.css` | Parts shared with the other apps: help, feedback, updates, sharing, read aloud |
+| `menus.css`, `names.js` | The colors of the menus, and the names from the kit that the game uses |
+| `kit.js`, `kit.css`, `back.js`, `back.css`, `snapshot.js` | The shared kit: help, feedback, updates, sharing, read aloud, the Back button and the picture for feedback. The same in every app that has it |
 | `version.js` | Version number, what's-new notes and web addresses |
 | `saves.js` | Warns when saving fails, and keeps a copy of a damaged save. The same in every app that has it |
 | `vote.js`, `vote.css` | Vote on ideas. The list comes from the App Feedback script. The same in every app that has it |

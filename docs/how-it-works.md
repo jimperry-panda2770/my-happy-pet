@@ -10,7 +10,7 @@ Everything is on this device. There are no accounts. **Only a backup file surviv
 | --- | --- |
 | `happy-pet-1` | Both pets, their hearts and presents, the clock and most settings |
 | `happy-pet-1.damaged` | A copy of a save that couldn't be read, so it isn't lost |
-| `my-happy-pet.look` | The room, the text size and high contrast |
+| `my-happy-pet.look` | The room, light or dark (`mode`: `auto`, `light` or `dark`), the text size and high contrast |
 | `my-happy-pet.version` | The version last opened, to say "Updated to version X" once |
 | `my-happy-pet.stars`, `.phone`, `.outbox` | The last rating, a random number for this device, and feedback waiting to be sent |
 | `my-happy-pet.voter`, `.votes`, `.votes.draft`, `.votes.wait`, `.ideas` | Voting |
@@ -44,16 +44,16 @@ What comes from a backup file or the old game's link goes through `take()`, whic
 
 A recorded voice says each message. `voice-common.json` has the phrases without a name. The names Mittens, Biscuit, Bella, Stella and Pinto have recordings of their own, and any other name is read as "your kitty" or "your puppy". So no name is ever sent anywhere to be spoken.
 
-`tests/unit/voices.test.js` checks that every phrase has a recording. Read aloud, in the grown-ups part, uses the phone's own voice instead.
+`tests/unit/voices.test.js` checks that every phrase has a recording. Read aloud, in the menus, uses the phone's own voice instead, and only one that is stored on the phone.
 
 ## What leaves the device
 
 | To | When | What is sent |
 | --- | --- | --- |
-| The App Feedback script (Google) | When someone presses Send | Stars, kind, comment, the version and random numbers. Nothing about the pets |
+| The App Feedback script (Google) | When someone presses Send | Stars, kind, comment, the version and random numbers. Also which screen, room and settings they were using, unless they untick it, and a picture of the screen, only if they tick it. Never a pet's name or anything else about the pets |
 | The App Feedback script (Google) | When someone opens or sends Vote on ideas | To open it, only the game's name. To vote, the thumbs and random numbers |
 
-Both are behind the grown-ups question. The tests check each of these. A new address needs Jim's approval, and goes in both `hosts` in `scripts/app-facts.js` and the policy in `index.html`.
+Voting is behind the grown-ups question. Feedback isn't, so children can use it too. The tests check each of these. A new address needs Jim's approval, and goes in both `hosts` in `scripts/app-facts.js` and the policy in `index.html`.
 
 ## Offline use and updates
 
@@ -61,9 +61,19 @@ Both are behind the grown-ups question. The tests check each of these. A new add
 
 Any change to a file people download needs a higher version. Otherwise it never reaches their devices.
 
+## The Back button
+
+`depth()` and `goBack()` in `game.js` say where Back goes. Choosing a pet and Pause are the first screens, and leaving from them takes a second press. The room is one step deeper, so Back pauses. The puzzles and the walkthrough are deeper still. A new screen has to be added to both. Pop-ups from the kit close by themselves.
+
+## The picture for feedback
+
+`snapshot.js` covers everything that isn't marked `data-safe`. The game's screens are marked, because they hold only its own words and drawings. A pet's name is the only thing a child types. `cover()` in `game.js` marks each part that shows one `data-private`, and boxes to type in are always drawn empty. **A new place that shows a name has to call `cover()` too.** `standards.spec.js` looks for a made-up name on every screen.
+
+The kit draws every shape of the pet, also ones inside a part that is hidden, such as mud. `APP.picture` leaves those out.
+
 ## How it differs from the template
 
-- **It still has its older `kit.js` and `kit.css`.** `olderKit` in `scripts/app-facts.js` says so, and `npm run check:kit` allows it. `working.js`, `saves.js`, `vote.js` and their styles are already the shared ones, and are compared.
+- It uses the shared kit, without changes. `names.js` lists the names the game uses from it, and `menus.css` gives it the game's colors.
 - Its own saving code, in `game.js`.
 - Most looks are inside `index.html`, so the security policy allows inline styles. It never allows inline code.
 - `sw.js` writes the beginning of its names out in full. `prefix` in `scripts/app-facts.js` makes the checks compare it with the app's `id`.
