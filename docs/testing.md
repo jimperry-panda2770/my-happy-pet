@@ -42,12 +42,7 @@ A new screen that shows words from people, files or a service belongs in `inject
 
 ## Known and not fixed yet
 
-The tests name each of these.
-
-- **A damaged save can leave the game stuck.** If the save on the device can still be read, but a fur color, a name, the pet or the menu is something the game doesn't know, it stops, even after a reload. With a clock that isn't a number, the window is drawn wrong. The game never saves one like that by itself. A save that can't be read at all is handled: it is put aside, and the person is told. `start()` in `game.js` needs the same care as `take()`, and `data.spec.js` has the examples.
-- **On the smallest phones,** 320 by 568, Pause covers the edge of the hearts.
-- **A present that is waiting lies over the Food buttons** with a phone on its side, until it is opened. On the smallest phones it covers their edge.
-- **Some things to tap are a little small.** Headings that open are 43 pixels tall, and the litter box or grass is 42 on a phone. Our rule is 44.
+Nothing that the tests know of. If you find something and don't fix it, write it here, and give its test a clear name.
 
 ## Which browser
 

@@ -7,13 +7,23 @@ Use these headings when they apply: Added, Changed, Fixed, Removed, Security, **
 
 Versions up to 1.3.0 were copied from `version.js` when this file was started.
 
-## [1.4.1] - 2026-12-31
+## [1.4.2] - 2026-12-31
 
 ### Changed
 - A picture for feedback that is taken from Pause leaves the Pause screen out, and shows the game behind it. Names stay covered. The details still say that the person was on Pause.
 
 ### Saved data
 - No change.
+
+## [1.4.1] - 2026-12-31
+
+### Fixed
+- A present that is waiting no longer lies over the Food buttons on small phones, or with a phone on its side.
+- At 320 pixels wide, Pause no longer covers the hearts.
+- The litter box or grass is at least 44 pixels tall.
+
+### Saved data
+- No change to what is stored. When the game opens, `mend()` checks the save on the device with the same rules as a backup. A part that makes no sense gets its starting value. Everything else stays as it was, also parts this version doesn't know. Before, a damaged part could leave the game stuck.
 
 ## [1.4.0] - 2026-12-30
 

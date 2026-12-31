@@ -437,9 +437,12 @@ function arrive(){const m=location.hash.match(/^#pets=([\w-]+)$/);if(!m)return n
 /* only known fields and sensible values get in, from the old link or from a backup */
 function take(o){const n=(v,a,b,z)=>Number.isInteger(v)&&v>=a&&v<=b?v:z,one=q=>{const got=n(q?.got,0,WEAR.length,0);return{...fresh(),name:String(q?.name??'').replace(/[<>&\u200b]/g,'').slice(0,14),fur:n(q?.fur,0,2,0),got,wear:n(q?.wear,-1,got-1,-1),p:n(q?.p,0,5,0),mess:n(q?.mess,0,3,0)}};
   return{cur:o.cur=='dog'?'dog':'cat',toured:!!o.toured,cat:one(o.cat),dog:one(o.dog),vg:n(o.vg,0,100,70),vv:n(o.vv,0,100,70),size:n(o.size,2,4,3),sound:o.sound!==false,often:['lots','some','none'].includes(o.often)?o.often:'some',t:typeof o.t=='number'&&o.t>=0&&o.t<1e7?o.t:8,napped:n(o.napped,-1,1e6,-1)}}
+/* what the device already holds gets the same care, so a damaged part can't stop the game. Everything that makes sense stays exactly as it was, also parts this version doesn't know */
+function mend(s){const k=take(s),few=(v,b)=>Number.isInteger(v)&&v>=0&&v<=b?v:0,one=c=>{const was=s[c],o=was&&typeof was=='object'?was:{};return{...fresh(),...o,...k[c],name:typeof o.name=='string'?o.name:'',tum:few(o.tum,2),...('over'in o?{over:few(o.over,2)}:{})}};
+ return{...S,...s,...k,home:!!s.home,menu:Object.hasOwn(MENU,s.menu)?s.menu:'food',cat:one('cat'),dog:one('dog')}}
 function start(){let s=Saves.read(KEY,x=>x?.cat&&x.dog);
  const from=arrive(),kept=s&&(s.cat?.got||s.dog?.got||s.cat?.p||s.dog?.p||s.cat?.name||s.dog?.name);if(from&&!kept)s=from;
- if(s?.cat&&s?.dog)S={...S,...s,cat:{...fresh(),...s.cat},dog:{...fresh(),...s.dog}};S.home?home(false):choose();if(!S.toured)tour(-1);const was=S.ver;delete S.ver;delete S.was;delete S.told;save();L=cleanLook(store.get('look'));paint();Kit.startUpdates(was)}
+ if(s?.cat&&s?.dog)S=mend(s);S.home?home(false):choose();if(!S.toured)tour(-1);const was=S.ver;delete S.ver;delete S.was;delete S.told;save();L=cleanLook(store.get('look'));paint();Kit.startUpdates(was)}
 /* ---- what Feedback can say about the game. Never the pets, their names or anything a child typed ---- */
 const screenName=()=>document.querySelector('#ksheet[open] #sheet-title')?.textContent||(!$('tour').hidden?ti<0?'Welcome':`Walkthrough, step ${ti-tmin+1} of ${TOUR.length-tmin}`:!S.home?'Choosing a pet':paused?'Pause':!$('puz').hidden?$('ppl').hidden?'Puzzle pictures':`Puzzle, ${S.size*S.size} pieces`:'Playing');
 APP.context=()=>`Screen: ${screenName()}.${S.home&&!$('tv').hidden?' TV game on.':''} Room: ${LOOKS[L.look]}, menus ${MODES[L.mode]}, text ${TEXTS[L.text]}${L.contrast?', high contrast':''}. Sound ${S.sound?`on, game sounds ${S.vg}, voice ${S.vv}`:'off'}. Asks for things: ${{lots:'a lot',some:'a little',none:'never'}[S.often]}.`;
