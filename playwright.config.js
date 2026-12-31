@@ -17,6 +17,7 @@ module.exports = defineConfig({
   use: { trace: 'retain-on-failure', locale: 'en-US', timezoneId },
   projects: [
     { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
-    { name: 'phone', use: { ...devices['Pixel 7'] } } // a phone's size, with touch
+    // A phone's size, with touch. Drawn with fewer pixels than a real phone has, because GitHub's computers have no graphics chip and this game moves a lot. Sizes and layout stay the same.
+    { name: 'phone', use: { ...devices['Pixel 7'], deviceScaleFactor: 1 } }
   ]
 });
