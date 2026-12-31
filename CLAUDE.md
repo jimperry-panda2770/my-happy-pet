@@ -40,7 +40,7 @@ Commit titles start with the version when it changes: `v1.2.0: Add weekly totals
 4. Scripts come from the app itself. No inline code or `eval`. The policy allows inline styles because the game's looks are in `index.html`. Don't add anything else.
 5. Don't add packages or frameworks without a clear need and Jim's approval. Nothing in `node_modules` may reach the people using the app.
 6. Test information is always made up. Never use a real child's name.
-7. What a child types, such as a pet's name, never leaves the device. Feedback says nothing about the pets.
+7. What a child types, such as a pet's name, never leaves the device. Feedback says nothing about the pets. A new place that shows a name calls `cover()`, so the picture for feedback covers it.
 
 ## Versions
 - `version.js` is the source of the version and what people read. `CHANGELOG.md` is for developers. Both change together, or the checks fail.
@@ -53,21 +53,20 @@ Commit titles start with the version when it changes: `v1.2.0: Add weekly totals
 - Everything a child needs works without reading: pictures on the buttons, and a recorded voice that says each message. A new message needs a recording too, or its words in `QUIET`.
 - A walkthrough that rings one real thing at a time, also in Help under **Show me how to play**.
 - Help with the version at the top. Help for grown-ups has a search box.
-- **Sharing, voting, backups and links go behind the grown-ups question.** Feedback is there too for now. Our newer standard has it on every screen, and that comes with the move to the shared kit.
+- **Sharing, voting, backups and links go behind the grown-ups question.**
 - "Update ready: X to Y" with Update now, What's new and Later. It waits for the home screen or Pause. Nothing installs without a yes while the game is open.
-- Feedback: 1 to 5 stars, then Idea, Problem, Question or Comment.
+- **Feedback is open to everyone, on every screen,** without the grown-ups question. In the room it is on Pause. 1 to 5 stars on one row, then Idea, Problem, Question or Comment. A picture of the screen is optional, starts unticked, and covers a pet's name.
+- The phone's Back button pauses, closes what's open, goes back a step in a puzzle or the walkthrough, and needs a second press to leave from Pause or from choosing a pet.
 - **Vote on ideas**, in the grown-ups part.
 - **About this app** credits Jim Perry, then Claude, then outside sources. It never says where information is stored.
-- Six rooms, always including Fantastic, four text sizes, high contrast and read aloud. Light and dark follow the phone. The read aloud icon is the letter A with sound waves, never a speaker.
+- Six rooms, always including Fantastic, four text sizes, high contrast and read aloud. Menus follow System, Light or Dark. The rooms keep their own colors, except Sunny. The read aloud icon is the letter A with sound waves, never a speaker.
 - The pet's own clock stops while the game is closed or paused.
 - A privacy note, and backups.
 - A share button with a QR code, and **More of our apps**.
 - The room and its buttons fit without scrolling.
 
 ## The shared parts
-**`kit.js` and `kit.css` are this game's own older kit.** It hasn't moved to PWA-Template's shared kit yet. That move is separate work with its own approval. Until then `olderKit` in `scripts/app-facts.js` says so. Take it out in the pull request that moves the game. Don't copy parts of the new kit in one at a time.
-
-**Never edit `working.js`, `working.css`, `saves.js`, `vote.js` or `vote.css` inside the game.** They are the same in every app. `npm run check:kit` fails when a copy was changed.
+**Never edit a kit file inside the game,** not even one line: `kit.js`, `kit.css`, `working.js`, `working.css`, `saves.js`, `back.js`, `back.css`, `vote.js`, `vote.css` and `snapshot.js`. Put the difference in `APP` settings in `version.js`, or in the game's own files. If nothing fits, stop and tell Jim: the kit needs a new setting in PWA-Template first. `npm run check:kit` fails when a copy was changed.
 
 ## Pull requests
 Fill in every part of `.github/PULL_REQUEST_TEMPLATE.md`: purpose, changes, files, tests really run, saved information, security, limits, publishing and what to try by hand.
@@ -78,8 +77,9 @@ Fill in every part of `.github/PULL_REQUEST_TEMPLATE.md`: purpose, changes, file
 | `index.html` | The screens and most of their looks |
 | `game.js` | The pets, drawing, sounds, voice, wishes, games, puzzles, walkthrough, saving, backups, Help |
 | `voice-*.json` | The recorded voice: one file for phrases without a name, and one for each name it can say |
-| `kit.js`, `kit.css` | The older kit: help, feedback, updates, sharing, read aloud, the grown-ups question |
-| `working.js`, `working.css`, `saves.js`, `vote.js`, `vote.css` | Shared with our other apps |
+| `menus.css` | The colors of the menus, Pause and the walkthrough |
+| `names.js` | The names from the shared kit that the game uses |
+| `kit.js`, `kit.css`, `working.js`, `working.css`, `saves.js`, `back.js`, `back.css`, `snapshot.js`, `vote.js`, `vote.css` | The shared kit, the same in every app. **Never edit it here** |
 | `version.js`, `CHANGELOG.md` | Version and notes |
 | `sw.js` | Offline use and updates. Change it only with great care |
 | `scripts/app-facts.js` | What is different here from the template, and why |

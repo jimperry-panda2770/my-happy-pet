@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#62cbc6"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <meta property="og:type" content="website"><meta property="og:title" content="My happy pet"><meta property="og:description" content="A gentle virtual pet for young children. Free, with no ads and no sign-in."><meta property="og:url" content="https://jimperry-panda2770.github.io/my-happy-pet/"><meta property="og:image" content="https://jimperry-panda2770.github.io/my-happy-pet/icon-512.png">
 <link rel="stylesheet" href="kit.css">
-<link rel="stylesheet" href="working.css"><link rel="stylesheet" href="vote.css">
+<link rel="stylesheet" href="working.css"><link rel="stylesheet" href="back.css"><link rel="stylesheet" href="vote.css"><link rel="stylesheet" href="menus.css">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 @font-face{font-family:Fredoka;font-weight:500;font-display:swap;src:url(fredoka-500.woff2) format('woff2')}@font-face{font-family:Fredoka;font-weight:600;font-display:swap;src:url(fredoka-600.woff2) format('woff2')}
@@ -19,7 +19,7 @@
 :root[data-look=snow]{--wall:#b5dcf0;--wall2:#b5dcf0;--floor:#9fb4cc;--plank:#8aa0ba;--title:#123a55;--rug:#e0506b;--tsh:#fff9;--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='130' height='130'%3E%3Cg transform='translate(32 34) scale(1.2)' stroke='%23fff' stroke-width='2.500' stroke-linecap='round' fill='none'%3E%3Cpath transform='rotate(0)' d='M0-11V11M-4-9 0-5 4-9M-4 9 0 5 4 9'/%3E%3Cpath transform='rotate(60)' d='M0-11V11M-4-9 0-5 4-9M-4 9 0 5 4 9'/%3E%3Cpath transform='rotate(120)' d='M0-11V11M-4-9 0-5 4-9M-4 9 0 5 4 9'/%3E%3C/g%3E%3Cg transform='translate(98 96) scale(0.9)' stroke='%23fff' stroke-width='2.500' stroke-linecap='round' fill='none'%3E%3Cpath transform='rotate(0)' d='M0-11V11M-4-9 0-5 4-9M-4 9 0 5 4 9'/%3E%3Cpath transform='rotate(60)' d='M0-11V11M-4-9 0-5 4-9M-4 9 0 5 4 9'/%3E%3Cpath transform='rotate(120)' d='M0-11V11M-4-9 0-5 4-9M-4 9 0 5 4 9'/%3E%3C/g%3E%3Ccircle cx='96' cy='30' r='4' fill='%23fff'/%3E%3Ccircle cx='34' cy='98' r='4' fill='%23fff'/%3E%3C/svg%3E")}
 :root[data-look=fantastic]{--wall:#6a2a8a;--wall2:#6a2a8a;--floor:#b0577e;--plank:#96436a;--title:#ffffff;--rug:#ee3f6b;--tsh:#0008;--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cpath transform='translate(25 28) scale(1.300)' d='M0 8C-13-1-7-9-3-8Q0-7 0-4Q0-7 3-8C7-9 13-1 0 8Z' fill='%23ffafc8'/%3E%3Cpath transform='translate(95 28) scale(1.300)' d='M0 8C-13-1-7-9-3-8Q0-7 0-4Q0-7 3-8C7-9 13-1 0 8Z' fill='%2374d7ee'/%3E%3Cpath transform='translate(60 75) scale(1.300)' d='M0 8C-13-1-7-9-3-8Q0-7 0-4Q0-7 3-8C7-9 13-1 0 8Z' fill='%23ffed00'/%3E%3Cpath transform='translate(130 75) scale(1.300)' d='M0 8C-13-1-7-9-3-8Q0-7 0-4Q0-7 3-8C7-9 13-1 0 8Z' fill='%23ff8c00'/%3E%3Cpath transform='translate(25 120) scale(1.300)' d='M0 8C-13-1-7-9-3-8Q0-7 0-4Q0-7 3-8C7-9 13-1 0 8Z' fill='%237ddf8f'/%3E%3Cpath transform='translate(95 120) scale(1.300)' d='M0 8C-13-1-7-9-3-8Q0-7 0-4Q0-7 3-8C7-9 13-1 0 8Z' fill='%23ffffff'/%3E%3C/svg%3E")}
 :root[data-look=fantastic] #floor{border-image:linear-gradient(90deg, #fff 0 9.09%, #ffafc8 0 18.18%, #74d7ee 0 27.27%, #613915 0 36.36%, #000 0 45.45%, #e40303 0 54.54%, #ff8c00 0 63.63%, #ffed00 0 72.72%, #008026 0 81.81%, #004dff 0 90.9%, #750787 0) 1}
-:root[data-contrast=high]{--cream:#fff;--ink:#000}[data-contrast=high] #say,[data-contrast=high] .round,[data-contrast=high] #btns button,[data-contrast=high] #meter,[data-contrast=high] #card,[data-contrast=high] #tm{outline:3px solid #000}[data-contrast=high] #sheet{--p:#fff;--i:#000;--s:#000;--r:#000;--e:#000;--go:#000;--k:#000}
+:root[data-contrast=high]{--cream:#fff;--ink:#000}[data-contrast=high] #say,[data-contrast=high] .round,[data-contrast=high] #btns button,[data-contrast=high] #meter,[data-contrast=high] #card,[data-contrast=high] #tm{outline:3px solid #000}
 :root[data-look=sunny] #pick h2,:root[data-look=sunny] #pick label{background:none}html[data-text=large]{font-size:18.5px}html[data-text=xl]{font-size:21px}html[data-text=xxl]{font-size:24px}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
@@ -125,7 +125,7 @@ svg{display:block;overflow:visible}
 @keyframes blink{0%,94%,100%{transform:none}97%{transform:scaleY(.08)}}
 @keyframes jig{from{transform:rotate(-4deg)}to{transform:rotate(4deg) scale(1.05)}}
 </style>
-<main id="room" hidden>
+<main id="room" data-safe hidden>
   <svg id="win" viewBox="0 0 200 210" aria-hidden="true"><rect width="200" height="196" rx="16" fill="var(--cream)"/><svg x="14" y="14" width="172" height="168" viewBox="0 0 172 168" style="overflow:hidden"><rect width="172" height="168" fill="var(--sky)"/><g id="stars" fill="#fff"><circle cx="24" cy="30" r="2.5"/><circle cx="60" cy="16" r="2"/><circle cx="104" cy="40" r="2.5"/><circle cx="148" cy="20" r="2"/><circle cx="40" cy="70" r="2"/><circle cx="140" cy="74" r="2.5"/></g><g id="sun"><circle r="22" fill="var(--sun)"/><path id="moon" d="M6-20A20 20 0 1 0 19 8A16 16 0 0 1 6-20Z" fill="#fdf3c4"/></g><path d="M0 128Q46 78 98 118T172 106V168H0Z" fill="var(--hill)"/></svg><path d="M100 14V182M14 98H186" stroke="var(--cream)" stroke-width="10"/><rect x="-12" y="188" width="224" height="20" rx="8" fill="#ffc53d"/></svg>
   <button id="clock"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="57" fill="#ffc53d"/><circle cx="60" cy="60" r="46" fill="#fff"/><g fill="#43203a" font-size="17" font-weight="600" text-anchor="middle"><text x="60" y="32">12</text><text x="96" y="66">3</text><text x="60" y="101">6</text><text x="25" y="66">9</text></g><g stroke="#43203a" stroke-linecap="round"><path id="hh" d="M60 60V38" stroke-width="8"/><path id="mh" d="M60 60V26" stroke-width="5" style="stroke:#ee3f6b"/></g><circle cx="60" cy="60" r="6" fill="#43203a"/><g transform="translate(86 15)"><circle r="13" fill="#2f7de1"/><path d="M-5-5H5L-5 5H5" fill="none" stroke="#fff" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(15 86)"><circle r="13" fill="#3b3690"/><path d="M2-8A8 8 0 1 0 8 3A7 7 0 0 1 2-8Z" fill="#ffe27a"/></g></svg><span id="tm"></span></button>
   <div id="floor"></div><div id="rug"></div>
@@ -186,23 +186,23 @@ svg{display:block;overflow:visible}
 #pwin{position:absolute;inset:auto 0 26px;display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
 #pwin button{background:#ffc53d;font-size:20px;font-weight:600;border-radius:20px;padding:14px 22px;box-shadow:0 5px 0 #2d2d86}
 </style>
-  <div id="puz" hidden><div id="ptop"><button class="round" id="pbk" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="#43203a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5L7 12L14 19"/></svg></button><h2 id="ptl"></h2><span style="width:52px"></span></div><div id="pch"><div id="psz"></div><div id="pgr"></div></div><div id="ppl" hidden></div></div>
+  <div id="puz" hidden><div id="ptop"><button class="round" id="pbk" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="#43203a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5L7 12L14 19"/></svg></button><h2 id="ptl"></h2><button class="round talk" data-do="feedback" aria-label="Feedback"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4z"/></svg></button></div><div id="pch"><div id="psz"></div><div id="pgr"></div></div><div id="ppl" hidden></div></div>
 <style>
 #rest{position:absolute;inset:0;background:#141c55b8;display:grid;place-items:center;padding:16px;overflow:auto}
-#rest>div{background:var(--cream);border-radius:30px;padding:24px 18px;width:min(100%,400px);display:grid;gap:14px;justify-items:center;text-align:center}
+#rest>div{border-radius:30px;padding:24px 18px;width:min(100%,400px);display:grid;gap:14px;justify-items:center;text-align:center}
 #rest h2{margin:0;font-size:32px;line-height:1.05;font-weight:600}#rest p{margin:0;font-size:18px}
 #on{background:#c9204e;color:#fff;font-size:24px;font-weight:600;border-radius:22px;padding:14px 32px;box-shadow:0 6px 0 #7d1230;margin-bottom:8px}
-.rb{display:flex;gap:8px;width:100%}.rb button{flex:1;background:#fff;min-height:48px;border-radius:16px;padding:8px;font-weight:600}
+.rb{gap:8px;width:100%}.rb button{min-height:48px;border-radius:16px;padding:8px;font-weight:600}
 #often{display:flex;gap:7px;width:100%}
-#often button{flex:1 1 0;min-height:48px;border-radius:16px;background:#fff;padding:4px}
-#often [aria-pressed=true]{background:#ffc53d}
+#often button{flex:1 1 0;min-height:48px;border-radius:16px;padding:4px}
 </style>
-  <div id="rest" role="dialog" aria-modal="true" aria-labelledby="rt" hidden><div><h2 id="rt">Paused</h2><p id="rp"></p><button id="on">Keep playing</button><div class="rb"><button data-do="settings">Rooms and sound</button><button data-do="help">Help</button></div><p id="rq"></p><div id="often" role="group" aria-labelledby="rq"></div></div></div>
+  <div id="rest" role="dialog" aria-modal="true" aria-labelledby="rt" hidden><div><h2 id="rt">Paused</h2><p id="rp"></p><button id="on">Keep playing</button><div class="rb"><button data-do="settings">Rooms and sound</button><button data-do="help">Help</button><button data-do="feedback">Feedback</button></div><p id="rq"></p><div id="often" role="group" aria-labelledby="rq"></div></div></div>
 </main>
 
 <style>
-#pick{position:fixed;inset:0;overflow:auto;background:var(--pat),var(--wall);padding:22px 16px 28px;display:grid;align-content:safe center;justify-items:center;gap:16px}
-#pick h2{margin:0;font-size:clamp(32px,8vw,50px);line-height:1.05;font-weight:600;color:var(--title);text-shadow:0 2px 0 var(--tsh);text-align:center;background:var(--wall);border-radius:18px;padding:2px 16px 6px}
+#pick{position:fixed;inset:0;overflow:auto;background:var(--pat),var(--wall);padding:12px 16px 24px;display:flex;flex-direction:column;align-items:center;gap:16px}#pick>*{flex:none}
+@media(max-height:620px) and (max-width:500px){#pick{gap:9px;padding-bottom:12px}#two button{padding-top:12px}}
+#pick h2{margin:auto 0 0;font-size:clamp(32px,8vw,50px);line-height:1.05;font-weight:600;color:var(--title);text-shadow:0 2px 0 var(--tsh);text-align:center;background:var(--wall);border-radius:18px;padding:2px 16px 6px}
 #two{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;max-width:640px}
 #two button{background:#ffc53d;border-radius:30px;padding:22px 8px 12px;font-size:24px;font-weight:600;border:6px solid transparent}
 #two button+button{background:#ff8fab}
@@ -214,14 +214,14 @@ svg{display:block;overflow:visible}
 #pick label{color:var(--title);font-size:20px;font-weight:600;display:grid;gap:5px;justify-items:center;text-shadow:0 1px 0 var(--tsh);background:var(--wall);border-radius:18px;padding:4px 12px}
 #nm{font:inherit;font-size:24px;text-align:center;width:min(76vw,300px);padding:10px;border:0;border-radius:18px;background:#fff;color:var(--ink);user-select:text;-webkit-user-select:text}
 #nm::placeholder{color:#8d6c84}
-#go{background:#c9204e;color:#fff;font-size:24px;font-weight:600;border-radius:22px;padding:14px 34px;box-shadow:0 6px 0 #7d1230}
+#go{margin-bottom:auto;background:#c9204e;color:#fff;font-size:24px;font-weight:600;border-radius:22px;padding:14px 34px;box-shadow:0 6px 0 #7d1230}
 </style>
 <style>
-#gear{position:absolute;right:14px;top:12px}#how{position:absolute;left:14px;top:12px;font-size:30px;font-weight:600;color:var(--ink)}
+#how{font-size:30px;font-weight:600;color:var(--ink)}
 </style>
-<section id="pick" aria-label="Choose your pet">
-  <button class="round" id="how" data-do="help" aria-label="Help">?</button>
-  <button class="round" id="gear" data-do="settings" aria-label="Rooms and sound"><svg viewBox="0 0 24 24" aria-hidden="true"><g stroke="#43203a" stroke-width="4.500" stroke-linecap="round"><path d="M12 3V21M3 12H21M5.600 5.600L18.400 18.400M18.400 5.600L5.600 18.400"/></g><circle cx="12" cy="12" r="7" fill="#43203a"/><circle cx="12" cy="12" r="3.200" fill="#fff6e2"/></svg></button>
+<section id="pick" data-safe aria-label="Choose your pet">
+  <div id="corner"><button class="round" id="how" data-do="help" aria-label="Help">?</button><button class="round talk" data-do="feedback" aria-label="Feedback"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4z"/></svg></button>
+  <button class="round" id="gear" data-do="settings" aria-label="Rooms and sound"><svg viewBox="0 0 24 24" aria-hidden="true"><g stroke="#43203a" stroke-width="4.500" stroke-linecap="round"><path d="M12 3V21M3 12H21M5.600 5.600L18.400 18.400M18.400 5.600L5.600 18.400"/></g><circle cx="12" cy="12" r="7" fill="#43203a"/><circle cx="12" cy="12" r="3.200" fill="#fff6e2"/></svg></button></div>
   <h2>Choose your pet</h2>
   <div id="two"></div>
   <div id="furs" role="group" aria-label="Fur color"></div>
@@ -233,15 +233,15 @@ svg{display:block;overflow:visible}
 #tour{position:fixed;inset:0;overflow:hidden;z-index:9}
 #ring{position:absolute;border-radius:24px;border:5px solid #ffc53d;box-shadow:0 0 0 200vmax #141c55b0;transition:left .35s,top .35s,width .35s,height .35s}
 #ring.none{border-color:transparent}
-#card{position:absolute;left:50%;transform:translateX(-50%);width:min(92vw,400px);background:var(--cream);border-radius:26px;padding:18px 18px 16px;display:grid;gap:13px;justify-items:center;text-align:center;box-shadow:0 6px 0 #0b1340}
+#card{position:absolute;left:50%;transform:translateX(-50%);width:min(92vw,400px);border-radius:26px;padding:18px 18px 16px;display:grid;gap:13px;justify-items:center;text-align:center;box-shadow:0 6px 0 #0b1340}
 #tt{margin:0;font-size:clamp(21px,1.3rem,28px);line-height:1.25;cursor:pointer}
 #dots{display:flex;gap:6px}#dots i{width:9px;height:9px;border-radius:50%;background:#d9bfa8}#dots .now{background:#c9204e}
 #tb{display:flex;gap:9px;width:100%;justify-content:center}
-#tb button{min-height:50px;border-radius:18px;padding:8px 18px;font-size:19px;font-weight:600;background:#fff}
+#tb button{min-height:50px;border-radius:18px;padding:8px 18px;font-size:19px;font-weight:600}
 #tb #tn{background:#c9204e;color:#fff;flex:1 1 auto;max-width:200px}
 </style>
-<div id="tour" role="dialog" aria-modal="true" aria-labelledby="tt" hidden><div id="ring"></div><div id="card"><p id="tt"></p><div id="dots" aria-hidden="true"></div><div id="tb"><button id="ts">Skip</button><button id="tk">Back</button><button id="tn">Next</button></div></div></div>
-<div id="update" role="status"></div><dialog id="sheet" aria-labelledby="sheet-title"></dialog><div id="ktoast" role="status" aria-live="polite"></div><div id="ksay" class="sr" role="status" aria-live="assertive"></div>
-<script src="version.js"></script><script src="working.js"></script><script src="saves.js"></script><script src="kit.js"></script>
+<div id="tour" data-safe role="dialog" aria-modal="true" aria-labelledby="tt" hidden><div id="ring"></div><div id="card"><p id="tt"></p><div id="tr"><div id="dots" aria-hidden="true"></div><button class="talk" data-do="feedback" aria-label="Feedback"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4z"/></svg></button></div><div id="tb"><button id="ts">Skip</button><button id="tk">Back</button><button id="tn">Next</button></div></div></div>
+<div id="update" role="status"></div><dialog id="ksheet" aria-labelledby="sheet-title"></dialog><div id="ktoast" role="status" aria-live="polite"></div>
+<script src="version.js"></script><script src="working.js"></script><script src="saves.js"></script><script src="back.js"></script><script src="kit.js"></script><script src="snapshot.js"></script><script src="names.js"></script>
 <script src="vote.js"></script><script src="game.js"></script>
 </body></html>

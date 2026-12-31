@@ -9,7 +9,7 @@ test('every file is kept on the device, in this app’s own folder, and the voic
 
 test('without a signal it opens, saves, talks, and shows every screen', async ({ page, context, site }) => {
   await site.open(page); await site.ready(page); await context.setOffline(true); await page.reload(); await care(page, 'food', 'treat'); await wait(page, 4000); await page.reload(); await expect(page.locator('#meter')).toHaveAttribute('aria-label', '3 of 5 hearts until a present'); await care(page, 'fun', 'puzzle'); await expect(page.locator('#pgr button')).toHaveCount(8); await page.locator('#pbk').click();
-  for (const name of [/Help and privacy/, 'Text size and backup', 'Feedback and rating', 'Share this app', 'Put it on your phone', 'What’s new', 'About this app']) { await grown(page, name); await expect(sheet(page).locator('h2')).toBeVisible(); await page.keyboard.press('Escape'); }
+  for (const name of [/Help and privacy/, 'Text size and backup', 'Share this app', 'Put it on your phone', 'What’s new', 'About this app']) { await grown(page, name); await expect(sheet(page).locator('h2')).toBeVisible(); await page.keyboard.press('Escape'); }
   const second = await context.newPage(); await second.goto(`${site.url}?from=home`); await expect(second.locator('#title')).toHaveText('Zoë'); expect(await page.evaluate(async () => (await Promise.all(['qr.svg', 'icon-512.png', 'voice-common.json', 'voice-pinto.json', 'fredoka-600.woff2'].map(f => fetch(f)))).every(r => r.ok))).toBe(true);
 });
 
