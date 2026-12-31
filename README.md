@@ -4,18 +4,11 @@ A gentle virtual pet for young children. Choose a cat or a dog, then feed, brush
 
 It is a plain web page with no build step, accounts, ads or tracking. Progress is saved only in the browser on each device.
 
-## Put it online
+## Changing the game
 
-1. Upload every file here to the top level of a public repository named `my-happy-pet`.
-2. In the repository, open **Settings > Pages**. Under **Build and deployment**, choose **Deploy from a branch**, then `main` and `/ (root)`, and save.
-3. After a minute or two the app is at `https://YOUR-NAME.github.io/my-happy-pet/`.
+`main` is what people play, so nothing goes there directly. Each change gets its own branch and pull request, and merging publishes it. When a file people download changes, raise the version in `version.js` and `CHANGELOG.md`, or players won't get it. Players see what's new and install it when they tap **Update now**.
 
-## Release an update
-
-1. Replace the changed files.
-2. In `version.js`, change `version` and add an entry at the top of `notes`.
-
-People who have the app then see which version is ready and its one-line `main` note. If the version is not changed, they keep the old copy.
+`npm ci`, then `npm run checks` for the quick checks, or `npm test` for everything. [docs/testing.md](docs/testing.md) explains them, and [docs/how-it-works.md](docs/how-it-works.md) says what is saved and what is sent.
 
 The recorded voices are kept on the phone apart from the app, so an update doesn’t download them again. If a voice file changes, also raise `VOICE_NO` in `sw.js`.
 
@@ -35,6 +28,8 @@ The grown-ups part (Help, then For grown-ups) sends stars and comments to the pr
 | `vote.js`, `vote.css` | Vote on ideas. The list comes from the App Feedback script. The same in every app that has it |
 | `sw.js` | Offline play and updates |
 | `voice-*.json` | Recorded voice, one file per pet name |
+| `working.js`, `working.css` | Covers the screen while something is saved or sent, then says how it ended. The same in every app that has it |
+| `CLAUDE.md`, `.claude/`, `.github/`, `docs/`, `scripts/`, `tests/` | Rules, checks, tests and guides. Never downloaded by players |
 | `manifest.webmanifest`, `icon-*.png` | Home screen name and icon |
 | `qr.svg` | The code people scan to open the game |
 | `fredoka-*` | The Fredoka font and its license |
