@@ -56,7 +56,7 @@ const raw = (page, key) => page.evaluate(k => localStorage.getItem(k), key), sav
 const everything = page => page.evaluate(() => ({ ...localStorage }));
 // The pet being played with, as it is saved.
 const pet = async page => { const s = await saved(page); return s[s.cur]; };
-const sheet = page => page.locator('dialog#sheet'), toast = page => page.locator('#ktoast'), talk = page => page.locator('#say'), wait = (page, ms) => page.clock.runFor(ms);
+const sheet = page => page.locator('dialog#ksheet'), feed = page => page.locator('dialog#kfeed'), toast = page => page.locator('#ktoast'), talk = page => page.locator('#say'), wait = (page, ms) => page.clock.runFor(ms);
 // Opens a menu at the bottom, and taps a button in it.
 const care = async (page, menu, id) => { await page.locator(`#tabs [data-m=${menu}]`).click(); if (id) await page.locator(`#btns #${id}`).click(); };
 // Goes from Help to the grown-ups part, and answers its question.
@@ -69,4 +69,4 @@ const grown = async (page, name) => {
 // Answers from outside services, made up here. Nothing in a test reaches the real ones.
 const answer = async (page, address, reply) => { const got = []; await page.context().route(`${address}**`, route => { got.push({ url: route.request().url(), body: route.request().postData() }); const r = reply(got.length); return r === 'offline' ? route.abort() : route.fulfill({ json: r, headers: { 'Access-Control-Allow-Origin': '*' } }); }); return got; };
 
-module.exports = { test, expect, APP, ROOT, FOLDER, KEY, raw, saved, everything, pet, sheet, toast, talk, wait, care, grown, answer };
+module.exports = { test, expect, APP, ROOT, FOLDER, KEY, raw, saved, everything, pet, sheet, feed, toast, talk, wait, care, grown, answer };

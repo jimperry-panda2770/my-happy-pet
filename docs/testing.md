@@ -23,6 +23,7 @@ There is no build, so "production build" means: serve the real files in a folder
 | File | Covers |
 | --- | --- |
 | `game.spec.js` | Choosing a pet, everything there is to do with it, wishes, hearts, presents, puzzles, the TV game, the clock, the walkthrough, settings, the grown-ups question, Help and sharing |
+| `standards.spec.js` | The Back button, System, Light and Dark, Feedback on every screen, the picture for feedback, and names that are used twice on the page |
 | `data.spec.js` | Saved pets, damage, backups, pets brought over by the old link, full storage |
 | `feedback.spec.js` | Feedback, with a pretend answer, and exactly what is sent |
 | `vote.spec.js` | Voting on ideas, with a pretend list |
@@ -44,9 +45,8 @@ A new screen that shows words from people, files or a service belongs in `inject
 The tests name each of these.
 
 - **A damaged save can leave the game stuck.** If the save on the device can still be read, but a fur color, a name, the pet or the menu is something the game doesn't know, it stops, even after a reload. With a clock that isn't a number, the window is drawn wrong. The game never saves one like that by itself. A save that can't be read at all is handled: it is put aside, and the person is told. `start()` in `game.js` needs the same care as `take()`, and `data.spec.js` has the examples.
-- **On the smallest phones,** 320 by 568, Help and Rooms and sound cover the ends of "Choose your pet", and Pause covers the edge of the hearts.
+- **On the smallest phones,** 320 by 568, Pause covers the edge of the hearts.
 - **A present that is waiting lies over the Food buttons** with a phone on its side, until it is opened. On the smallest phones it covers their edge.
-- **With large words,** some room names run past their tiles, by up to 13 pixels.
 - **Some things to tap are a little small.** Headings that open are 43 pixels tall, and the litter box or grass is 42 on a phone. Our rule is 44.
 
 ## Which browser
@@ -66,6 +66,8 @@ Try these on a real phone after changing `sw.js`, the manifest or icons:
 - [ ] Publish a small update: the message shows, **Later** and **Update now** both work, and saved information is still there
 - [ ] Save a backup file, and bring it back on another phone
 - [ ] The recorded voice, the purr and the bark, also without a signal
+- [ ] The Back button: in the room, on Pause, in a puzzle and in a menu
+- [ ] Feedback with a picture of the screen
 - [ ] Rubbing the pet, and dragging puzzle pieces, with a child's finger
 - [ ] Read aloud, with TalkBack turned on as well
 - [ ] The phone's own largest text size

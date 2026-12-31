@@ -1,6 +1,6 @@
 'use strict';
 {
-const $=i=>document.getElementById(i),KS=$('sheet'),wait=t=>new Promise(r=>setTimeout(r,t)),rnd=(a,b)=>a+Math.random()*(b-a);
+const $=i=>document.getElementById(i),popup=()=>!!document.querySelector('dialog[open]'),wait=t=>new Promise(r=>setTimeout(r,t)),rnd=(a,b)=>a+Math.random()*(b-a);
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* fur: base, shade, light, line */
 const FUR={cat:[['#f79a3c','#dd7a22','#fff1d8','#43203a'],['#9aa6b8','#7c899e','#f4f7fb','#2d2b3a'],['#4a4556','#36313f','#ffffff','#ffe9c2']],
@@ -135,7 +135,9 @@ function meter(){const p=P().p;$('meter').innerHTML=[0,1,2,3,4].map(i=>heart(i<p
 const icon=k=>({feed:IC.bowl,nip:IC['nip'+S.cur],love:heart('#ee3f6b'),gifts:IC.gift,treat:IC['treat'+S.cur],play:IC[S.cur],stroke:IC.hand})[k]||IC[k];
 let lastSay=['Choose your pet!'];
 const again=()=>{$('say').animate([{transform:'none'},{transform:'scale(1.08)'},{transform:'none'}],{duration:260});QUIET.has(lastSay[0])?speak():voice(...lastSay)};
-const say=(t,parts)=>{lastSay=[t,parts];$('say').classList.toggle('quiet',QUIET.has(t));$('say').textContent=plain(t);voice(t,parts)};
+// a name that a child typed is always covered in a picture for Feedback
+const cover=(id,t)=>$(id).toggleAttribute('data-private',!!P().name.trim()&&plain(t).includes(nm()));
+const say=(t,parts)=>{lastSay=[t,parts];cover('say',t);$('say').classList.toggle('quiet',QUIET.has(t));$('say').textContent=plain(t);voice(t,parts)};
 /* ---- reading aloud: recorded clips in the voice-*.json files. The names in FULL have every phrase recorded; any other name is read as your kitty or your puppy ---- */
 const slug=t=>t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''),clips={},packs={};
 const FULL=['mittens','biscuit','bella','stella','pinto'],QUIET=new Set(['Purrrrrr...','Wag wag wag!','Rolly, polly, purrrr!','Squeak! Squeak!','Slurp, slurp, slurp!','Crunch, crunch, yum!']);
@@ -160,10 +162,10 @@ function sky(){const h=hr(),r=$('room').style,moon=h<6||h>=19,f=moon?((h+5)%24)/
  $('sun').setAttribute('transform',`translate(${14+f*144} ${142-up*104})`);$('sun').firstElementChild.style.display=moon?'none':'';$('moon').style.display=moon?'':'none';$('stars').style.opacity=n>.6?(n-.6)*2.5:0;$('dusk').style.opacity=n*.36;
  $('hh').style.transform=`rotate(${S.t*30}deg)`;$('mh').style.transform=`rotate(${S.t*360}deg)`;const t=tell();if($('tm').textContent!=t){$('tm').textContent=t;$('clock').setAttribute('aria-label',`Clock: ${t}`)}
  if(dark0!==night()){dark0=night();if(S.menu=='care'&&$('btns'))menu()}}
-let ticks=0;setInterval(()=>{if(!S.home||document.hidden||paused||KS.open)return;if(glide){const f=Math.min(1,(Date.now()-glide.at)/glide.ms);S.t=glide.a+(glide.b-glide.a)*f}else S.t+=.25/40;sky();if(wish=='nap'&&!napping&&!due())unwish();if(++ticks%16==0)save()},250);
-function rest(on){paused=on;if(on){if($('tv').hidden)reset(!!lying);murmur(false);voice(`${name()} is happy and cozy. Come back any time!`);$('rp').textContent=`${nm()} is happy and cozy. Come back any time!`;$('rq').textContent=`How often should ${nm()} ask for things?`;
+let ticks=0;setInterval(()=>{if(!S.home||document.hidden||paused||popup())return;if(glide){const f=Math.min(1,(Date.now()-glide.at)/glide.ms);S.t=glide.a+(glide.b-glide.a)*f}else S.t+=.25/40;sky();if(wish=='nap'&&!napping&&!due())unwish();if(++ticks%16==0)save()},250);
+function rest(on){paused=on;if(on){if($('tv').hidden)reset(!!lying);murmur(false);voice(`${name()} is happy and cozy. Come back any time!`);$('rp').textContent=`${nm()} is happy and cozy. Come back any time!`;$('rq').textContent=`How often should ${nm()} ask for things?`;cover('rp',nm());cover('rq',nm());
   $('often').innerHTML=[['lots','A lot'],['some','A little'],['none','Never']].map(([k,t])=>`<button data-o="${k}" aria-pressed="${S.often==k}">${t}</button>`).join('');save()}
- if(on)nudge();$('rest').hidden=!on;$('top').inert=$('acts').inert=on;if(on)$('on').focus({preventScroll:true});else{lastAct=wishEnd=Date.now();say(`${name()} is happy to see you!`);speak();hop(1);cheer(1500)}}
+ if(on)nudge();$('rest').hidden=!on;$('top').inert=$('acts').inert=on;if(on)$('on').focus({preventScroll:true});else{lastAct=wishEnd=Date.now();say(`${name()} is happy to see you!`);speak();hop(1);cheer(1500)}need()}
 const MENU={food:['Food',{feed:'Feed',water:'Water',treat:'Treat'}],care:['Care',{brush:'Brush',bath:'Bath',clean:'Clean up',nap:'Nap'}],love:['Love',{stroke:'Pet',belly:'Belly rub',hug:'Hug',lap:'On lap',lie:'Lie down'}],fun:['Fun',{play:'Play',nip:'Catnip',walk:'Walk',game:'Game',puzzle:'Puzzle'}],gifts:['Gifts',{}]};
 const skip=()=>S.cur=='cat'?'walk':'lap';
 let hint=false;
@@ -175,10 +177,18 @@ const heap=n=>[[84,30],[150,40],[208,28]].slice(0,n).map(([x,y])=>`<svg x="${x-2
 const box=n=>S.cur=='cat'?`<svg viewBox="0 0 300 130" aria-hidden="true"><path d="M20 40H280L266 60H34Z" fill="#e9dcc0"/><path d="M24 48Q80 34 150 46T276 46V70H24Z" fill="#f6ecd4"/>${heap(n)}<path d="M8 52H292L272 122Q150 132 28 122Z" fill="#5b5bd6"/><rect x="2" y="50" width="296" height="16" rx="8" fill="#8484ef"/></svg>`
  :`<svg viewBox="0 0 300 130" aria-hidden="true"><path d="M44 30H256L294 112H6Z" fill="#5fbf5a"/><path d="M6 112H294V122Q150 130 6 122Z" fill="#3e8f45"/><path d="M60 60l5-12 5 12M120 96l5-12 5 12M190 66l5-12 5 12M236 98l5-12 5 12M50 100l5-12 5 12" fill="none" stroke="#3e8f45" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>${heap(n)}</svg>`;
 const tray=()=>$('tray').innerHTML=box(P().mess);
-function home(hi=true){ready();S.home=true;$('pick').hidden=true;$('room').hidden=false;$('title').textContent=nm();$('snd').innerHTML=S.sound?IC.on:IC.off;$('snd').setAttribute('aria-pressed',S.sound);
+function home(hi=true){ready();S.home=true;$('pick').hidden=true;$('room').hidden=false;$('title').textContent=nm();cover('title',nm());$('snd').innerHTML=S.sound?IC.on:IC.off;$('snd').setAttribute('aria-pressed',S.sound);
  $('pet').setAttribute('aria-label',`${nm()} the ${S.cur}`);$('hop').innerHTML='';unwish();wishEnd=Date.now()-GAP.some+12000;
  sky();menu();tray();
- reset();dress();meter();$('gift').hidden=P().p<5;say(P().p<5?`${name()} is happy to see you!`:'A present! Tap it!');if(hi){speak();cheer(1200)}save()}
+ reset();dress();meter();$('gift').hidden=P().p<5;say(P().p<5?`${name()} is happy to see you!`:'A present! Tap it!');if(hi){speak();cheer(1200)}save();need()}
+
+/* ---- the phone's Back button. Choosing a pet and Pause are the first screens, and leaving from them takes two presses ---- */
+function depth(){return !$('tour').hidden?(S.toured?2:1)+(ti<0?0:ti-tmin+(S.toured?0:1)):!S.home||paused?1:$('puz').hidden?2:$('ppl').hidden||won?3:4}
+function goBack(){
+ if(!$('tour').hidden){if(ti>tmin)step(ti-1);else if(S.toured)tourEnd();else if(ti>=0)step(-1);else return false;return true}
+ if(!S.home||paused)return false;
+ $('puz').hidden?rest(true):$('pbk').click();return true}
+const need=()=>Back.need(depth());
 
 /* ---- moments ---- */
 let glide=null,paused=false,wishEnd=0,dark0=null,lastAct=0,wish=null,lastWish,wishAt=0,run=0,playing=false,napping=false,busyPet=false;
@@ -199,7 +209,7 @@ const look=()=>{cls('dirty',wish=='bath');cls('tired',wish=='nap'&&!napping)};
 function puff(on){clearTimeout(puffT);cls('puffed',on);if(on)puffT=setTimeout(()=>cls('puffed',false),20000)}
 function unwish(){if(wish)wishEnd=Date.now();wish=null;hint=false;$('wish').hidden=true;glow();look()}
 function ask(){const ks=Object.keys(WISH).filter(k=>k!=lastWish&&k!=skip()&&k!='clean'&&k!='nap');wish=lastWish=due()?'nap':P().mess&&lastWish!='clean'?'clean':ks[Math.random()*ks.length|0];wishAt=Date.now();look();$('wish').innerHTML=icon(wish);$('wish').hidden=false;say(wish=='nap'?`${night()?'Bedtime':'Nap time'}! ${name()} is sleepy.`:`${name()} ${WISH[wish]}`);if(wish!='nap'){speak();hop(1)}}
-setInterval(()=>{if(!S.home||paused||KS.open||document.hidden||napping||loop||!$('gift').hidden||!$('out').hidden||!$('job').hidden||!$('tv').hidden||!$('puz').hidden)return;const n=Date.now();if(!wish){if(S.often!='none'&&n-lastAct>7000&&(due()||n-wishEnd>GAP[S.often]))ask()}else if(n-wishAt>10000&&n-lastAct>5000)if(!hint){hint=true;glow()}},1000);
+setInterval(()=>{if(!S.home||paused||popup()||document.hidden||napping||loop||!$('gift').hidden||!$('out').hidden||!$('job').hidden||!$('tv').hidden||!$('puz').hidden)return;const n=Date.now();if(!wish){if(S.often!='none'&&n-lastAct>7000&&(due()||n-wishEnd>GAP[S.often]))ask()}else if(n-wishAt>10000&&n-lastAct>5000)if(!hint){hint=true;glow()}},1000);
 function care(k){const p=P(),yes=!!wish&&[].concat(k).includes(wish);lastAct=Date.now();if(['feed','water','treat'].includes(k)&&++p.tum>2){p.tum=0;setTimeout(potty,4500,S.cur)}
  if(yes){unwish();say(`Hooray! An extra heart!`);const loud=()=>{vol=1.6;speak();vol=1};loud();setTimeout(()=>S.home&&loud(),650);hop(4);hearts(14);chime();cheer(4500)}
  if(p.p>=5)return yes;const n=p.p+(yes?2:1);p.p=Math.min(5,n);p.over=n-p.p;save();meter();
@@ -268,12 +278,12 @@ async function walk(){const r=reset(),o=$('out');
  await wait(3000);if(r!=run)return;reset();puff(true);speak();hop();hearts(6);cheer(2600);if(!care('walk')&&P().p<5)say('Phew! What a great walk!')}
 /* the TV game: hop, catch stars, never lose. Bumping a block just bounces you over it */
 let G=null;
-function jump(){if(!G||paused||KS.open)return;lastAct=Date.now();if(G.j<2){G.j++;G.vy=-560;tone('sine',[340,640],.12,.13)}}
+function jump(){if(!G||paused||popup())return;lastAct=Date.now();if(G.j<2){G.j++;G.vy=-560;tone('sine',[340,640],.12,.13)}}
 function game(){if(!$('tv').hidden)return jump();const r=reset(),c=$('cv').getContext('2d');$('couch').innerHTML=IC.sofa;$('couch').hidden=$('tv').hidden=false;$('room').classList.add('game');cheer(2000);say('Tap the TV to jump!');
  G={y:280,vy:0,j:0,x:0,next:420,it:[],n:0,done:false};let was=0;
  const star=(x,y,q)=>{c.beginPath();for(let i=0;i<10;i++){const a=i*Math.PI/5-Math.PI/2,R=i%2?q*.48:q;c.lineTo(x+R*Math.cos(a),y+R*Math.sin(a))}c.closePath();c.fill()};
  const disc=(x,y,q)=>{c.beginPath();c.arc(x,y,q,0,7);c.fill()};
- const step=now=>{if(r!=run){G=null;return}requestAnimationFrame(step);const d=Math.min(.04,(now-was)/1000);was=now;if(paused||KS.open||document.hidden)return;
+ const step=now=>{if(r!=run){G=null;return}requestAnimationFrame(step);const d=Math.min(.04,(now-was)/1000);was=now;if(paused||popup()||document.hidden)return;
   G.x+=170*d;G.vy+=1500*d;G.y+=G.vy*d;if(G.y>280){G.y=280;G.vy=0;G.j=0}
   if(G.x>G.next-420){const b=Math.random()<.5,x=G.next+300;if(b)G.it.push({x,b:1});G.it.push({x,y:b?130:Math.random()<.5?265:170});G.next+=rnd(190,300)}
   G.it=G.it.filter(o=>o.x-G.x>-60&&!o.got);
@@ -303,10 +313,10 @@ const PICS={home:'At home',dinner:'Dinner',play:'Play time',bath:'Bath',belly:'B
 let won=false,zi=1,prize=0;
 function head(t){$('ptl').textContent=t;lastSay=[t];voice(t)}
 function sizes(){$('psz').innerHTML=[[2,'4 pieces'],[3,'9 pieces'],[4,'16 pieces']].map(([n,t])=>`<button data-n="${n}" aria-pressed="${S.size==n}">${t}</button>`).join('')}
-function puzzle(){reset();won=false;$('puz').hidden=false;$('ppl').hidden=true;$('pch').hidden=false;$('ppl').innerHTML='';sizes();$('pgr').innerHTML=Object.keys(PICS).filter(k=>k!=skip()).map(k=>`<button data-k="${k}"><img alt="" src="${pic(k)}">${PICS[k]}</button>`).join('');head('Pick a picture!')}
+function puzzle(){reset();won=false;$('puz').hidden=false;$('ppl').hidden=true;$('pch').hidden=false;$('ppl').innerHTML='';sizes();$('pgr').innerHTML=Object.keys(PICS).filter(k=>k!=skip()).map(k=>`<button data-k="${k}"><img alt="" src="${pic(k)}">${PICS[k]}</button>`).join('');head('Pick a picture!');need()}
 function leave(){const w=prize;won=false;prize=0;$('puz').hidden=true;lastAct=Date.now();if(w){speak();hop();hearts(6);cheer(2400);let y=care('puzzle');for(let i=1;i<w;i++)care('puzzle');if(!y&&P().p<5)say(`${name()} loves you!`)}else say(`${name()} is happy to see you!`)}
 async function cut(k){const n=S.size,src=pic(k),im=new Image();im.src=src;try{await im.decode()}catch{await new Promise(r=>{im.onload=r;setTimeout(r,800)})}if($('puz').hidden)return;
- $('pch').hidden=true;const pl=$('ppl');pl.hidden=false;pl.innerHTML=`<div id="pbd"><img alt="" src="${src}"></div>`;head('Put the pieces back together!');
+ $('pch').hidden=true;const pl=$('ppl');pl.hidden=false;pl.innerHTML=`<div id="pbd"><img alt="" src="${src}"></div>`;head('Put the pieces back together!');need();
  const W=$('puz').clientWidth,H=$('puz').clientHeight,side=W>H*1.05,bs=Math.floor(side?Math.min(W*.52,H-110):Math.min(W-28,(H-90)*.56)),c=bs/n,m=c*.26,bx=side?W*.05:(W-bs)/2,by=side?(H+64-bs)/2:78,bd=$('pbd');bd.style.cssText=`left:${bx}px;top:${by}px;width:${bs}px;height:${bs}px`;
  const sg=()=>Math.random()<.5?1:-1,V=[...Array(n)].map(()=>[...Array(n)].map(sg)),U=[...Array(n)].map(()=>[...Array(n)].map(sg)),dp=2;let left=n*n;const pcs=[];
  for(let r=0;r<n;r++)for(let q=0;q<n;q++){const e=document.createElement('canvas'),z=c+2*m;e.className='pc';e.width=e.height=z*dp;e.style.width=e.style.height=z+'px';const g=e.getContext('2d');g.scale(dp,dp);
@@ -347,7 +357,7 @@ $('acts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
 $('say').onclick=again;$('say').onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();again()}};$('pick').querySelector('h2').onclick=()=>voice('Choose your pet!');$('rp').onclick=()=>voice(`${name()} is happy and cozy. Come back any time!`);
 $('clock').onclick=()=>{const h=hr(),z=h<6||h>=20?'Time for bed!':h<13?'Nap time is at 1.':'Bedtime is at 8.',[a,m]=tell().split(/[: ]/);say(`It's ${tell()}. ${z}`,[`It's ${a}`,m=='00'?"o'clock":m,h<12?'in the morning':h<18?'in the afternoon':'at night',z])};$('pz').onclick=()=>rest(true);$('on').onclick=()=>rest(false);
 $('often').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.often=b.dataset.o;if(S.often=='none')unwish();save();for(const x of $('often').children)x.setAttribute('aria-pressed',x==b)};
-for(const k of['tv','couch'])$(k).addEventListener('pointerdown',jump);addEventListener('keydown',e=>{if(G&&(e.key==' '||e.key=='ArrowUp')&&!e.target.closest('button')){e.preventDefault();jump()}});
+for(const k of['tv','couch'])$(k).addEventListener('pointerdown',jump);addEventListener('keydown',e=>{if(G&&!popup()&&(e.key==' '||e.key=='ArrowUp')&&!e.target.closest('button')){e.preventDefault();jump()}});
 $('pbk').onclick=()=>{!$('ppl').hidden&&!won?puzzle():leave()};$('ptl').onclick=()=>voice(...lastSay);
 $('psz').onclick=e=>{const b=e.target.closest('button');if(b){S.size=+b.dataset.n;save();sizes();boing()}};$('pgr').onclick=e=>{const b=e.target.closest('button');if(b)cut(b.dataset.k)};
 $('tray').onclick=()=>clean();$('gift').innerHTML=IC.gift;$('gift').onclick=open;
@@ -357,8 +367,8 @@ $('swap').onclick=()=>{reset();unwish();S.home=false;save();choose();voice('Choo
 
 /* ---- choosing ---- */
 function choose(){nudge();$('room').hidden=true;$('pick').hidden=false;$('two').innerHTML=['cat','dog'].map(k=>`<button data-k="${k}" aria-pressed="${S.cur==k}">${draw(k,S[k].fur,S[k].wear)}${k=='cat'?'Cat':'Dog'}</button>`).join('');
- $('furs').innerHTML=FUR[S.cur].map((f,i)=>`<button data-f="${i}" aria-label="Fur color ${i+1}" aria-pressed="${P().fur==i}" style="background:linear-gradient(120deg,${f[0]} 50%,${f[1]} 50%)"></button>`).join('');
- $('nm').value=P().name;$('nm').placeholder=DEF[S.cur]}
+ $('furs').innerHTML=FUR[S.cur].map((f,i)=>`<button data-f="${i}" aria-label="Fur color ${i+1}" aria-pressed="${P().fur==i}" style="background:${f[0]} linear-gradient(120deg,${f[0]} 50%,${f[1]} 50%)"></button>`).join('');
+ $('nm').value=P().name;$('nm').placeholder=DEF[S.cur];need()}
 $('two').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.cur=b.dataset.k;choose();speak();$('two').querySelector('[aria-pressed=true] svg').classList.add('glad')};
 $('furs').onclick=e=>{const b=e.target.closest('button');if(b){P().fur=+b.dataset.f;choose();boing()}};
 $('nm').oninput=()=>{P().name=$('nm').value;save()};
@@ -381,24 +391,24 @@ function step(i){ti=i;const hi=i<0,last=i==TOUR.length-1;if(i>=ROOM&&!S.home)hom
  $('pick').inert=$('room').inert=true;if(S.home){$('wish').innerHTML=icon('hug');$('wish').hidden=TOUR[i]?.[0]!='#wish'}
  const t=hi?HELLO:TOUR[i][1];$('tt').textContent=t;$('dots').innerHTML=hi?'':TOUR.slice(tmin).map((_,k)=>`<i class="${k+tmin==i?'now':''}"></i>`).join('');
  $('tn').textContent=hi?'Show me!':last?"Let's play!":'Next';$('ts').textContent=hi?'Not now':'Skip';$('ts').hidden=last;$('tk').hidden=hi||i<=tmin;
- if(!hi&&TOUR[i][0]&&i<ROOM)document.querySelector(TOUR[i][0]).scrollIntoView({block:'center'});place();requestAnimationFrame(place);if(!hi)voice(t);$('tn').focus({preventScroll:true})}
+ if(!hi&&TOUR[i][0]&&i<ROOM)document.querySelector(TOUR[i][0]).scrollIntoView({block:'center'});place();requestAnimationFrame(place);if(!hi)voice(t);$('tn').focus({preventScroll:true});need()}
 function tour(i){paused=true;if(S.home){reset();unwish()}tmin=S.home?ROOM:0;$('tour').hidden=false;step(i)}
 function tourEnd(){hush();S.toured=true;$('tour').hidden=true;$('pick').inert=$('room').inert=false;paused=false;if(S.home){$('wish').hidden=true;lastAct=Date.now();wishEnd=Date.now()-GAP.some+12000;say(`${name()} is happy to see you!`);speak();hop(1);cheer(1500)}save()}
 $('tn').onclick=()=>ti<0?step(tmin):ti==TOUR.length-1?tourEnd():step(ti+1);$('tk').onclick=()=>step(ti-1);$('ts').onclick=tourEnd;$('tt').onclick=()=>voice($('tt').textContent);
 /* ---- menus for children and for grown-ups. The game waits while one is open ---- */
 const LOOKS={sunny:'Sunny',garden:'Garden',seaside:'Seaside',bedtime:'Bedtime',snow:'Snow',fantastic:'Fantastic'};
-let L={look:'sunny',text:'normal',contrast:false};
-const cleanLook=o=>({look:LOOKS[o?.look]?o.look:'sunny',text:TEXTS[o?.text]?o.text:'normal',contrast:o?.contrast===true});
-function paint(){const d=document.documentElement.dataset;d.look=L.look;d.text=L.text;d.contrast=L.contrast?'high':'';store.set('look',L);document.querySelector('meta[name=theme-color]').content=blendable()}
+let L={look:'sunny',text:'normal',mode:'auto',contrast:false};
+const known=(set,k,z)=>typeof k==='string'&&Object.hasOwn(set,k)?k:z,cleanLook=o=>({look:known(LOOKS,o?.look,'sunny'),text:known(TEXTS,o?.text,'normal'),mode:known(MODES,o?.mode,'auto'),contrast:o?.contrast===true});
+function paint(){const d=document.documentElement.dataset;d.look=L.look;d.text=L.text;d.mode=L.mode;d.contrast=L.contrast?'high':'';store.set('look',L);document.querySelector('meta[name=theme-color]').content=blendable()}
 const blendable=()=>{const c=getComputedStyle($('pick')).backgroundColor;return c.startsWith('rgb')?c:'#62cbc6'};
-new MutationObserver(()=>{if(KS.open){hush();murmur(false)}}).observe(KS,{attributeFilter:['open']});
-ACTIONS.settings=()=>{kitOpen('Rooms and sound',`<form id="set">${looks(LOOKS,L.look)}<label class="field">Game sounds<input type="range" id="vg" min="0" max="100" step="5" value="${S.vg}"></label><label class="field">Voice<input type="range" id="vv" min="0" max="100" step="5" value="${S.vv}"></label></form>`,'Done');
+const quiet=new MutationObserver(()=>{if(popup()){hush();murmur(false)}});for(const d of[Kit.sheet,Kit.feed])quiet.observe(d,{attributeFilter:['open']});
+ACTIONS.settings=()=>{kitOpen('Rooms and sound',`<form id="set" data-saved>${looks(LOOKS,L.look)}<h3>Light or dark</h3>${seg('mode',MODES,L.mode)}<label class="field">Game sounds<input type="range" id="vg" min="0" max="100" step="5" value="${S.vg}"></label><label class="field">Voice<input type="range" id="vv" min="0" max="100" step="5" value="${S.vv}"></label></form>`,'Done');allSafe();
  const f=$('set');f.onsubmit=e=>e.preventDefault();f.oninput=e=>{const k=e.target.id;if(k!='vg'&&k!='vv')return;S[k]=+e.target.value;S.sound=true;level();save();$('snd').innerHTML=IC.on;$('snd').setAttribute('aria-pressed',true)};
- f.onchange=e=>{const k=e.target.id;if(e.target.name=='look'){L.look=e.target.value;paint();boing()}else{hush();level();k=='vg'?speak():voice('This is how loud I am!')}}};
-ACTIONS.help=()=>kitOpen('Help',`<p class="ver" data-read="My happy pet, version ${APP.version}">Version ${APP.version}</p><button class="btn main" type="button" data-do="tour">Show me how to play</button><button class="btn" type="button" data-do="settings">Pick a room</button><button class="btn" type="button" data-do="grown">For grown-ups</button>`);
+ f.onchange=e=>{const k=e.target.id;if(e.target.name=='look'||e.target.name=='mode'){L[e.target.name]=e.target.value;paint();boing()}else{hush();level();k=='vg'?speak():voice('This is how loud I am!')}}};
+ACTIONS.help=()=>{kitOpen('Help',`<p class="ver" data-read="My happy pet, version ${APP.version}">Version ${APP.version}</p><button class="btn main" type="button" data-do="tour">Show me how to play</button><button class="btn" type="button" data-do="settings">Pick a room</button><button class="btn" type="button" data-do="grown">For grown-ups</button>`);allSafe()};
 ACTIONS.tour=()=>{close();$('rest').hidden=true;$('top').inert=$('acts').inert=false;tour(S.home?ROOM:0)};
-ACTIONS.grownmenu=()=>kitOpen('For grown-ups',`<div class="menu">${row('help','Help and privacy','bighelp',APP.version)}${row('gear','Text size and backup','grownset')}${row('talk','Feedback and rating','feedback')}${Vote.mark(row('talk','Vote on ideas','vote'))}${row('share','Share this app','share')}${row('phone','Put it on your phone','install')}${row('news','What’s new','news')}${row('apps','More of our apps','apps')}${row('info','About this app','credits')}</div>`);
-ACTIONS.grownset=()=>{kitOpen('Text size and backup',`<form id="set"><h3>Text</h3>${seg('text',TEXTS,L.text)}${tick('contrast',L.contrast,'High contrast')}<h3>Backup</h3>${backupHtml('both pets, their hearts and presents')}</form>`,'Done');
+ACTIONS.grownmenu=()=>{kitOpen('For grown-ups',`<div class="menu">${row('help','Help and privacy','bighelp',APP.version)}${row('gear','Text size and backup','grownset')}${row('talk','Feedback and rating','feedback')}${Vote.mark(row('talk','Vote on ideas','vote'))}${row('share','Share this app','share')}${row('phone','Put it on your phone','install')}${row('news','What’s new','news')}${row('apps','More of our apps','apps')}${row('info','About this app','credits')}</div>`);allSafe()};
+ACTIONS.grownset=()=>{kitOpen('Text size and backup',`<form id="set" data-saved><h3>Text</h3>${seg('text',TEXTS,L.text)}${tick('contrast',L.contrast,'High contrast')}<h3>Backup</h3>${backupHtml('both pets, their hearts and presents')}</form>`,'Done');allSafe();
  const f=$('set');f.onsubmit=e=>e.preventDefault();f.onchange=async e=>{const t=e.target;if(t.type!='file'){L[t.name]=t.type=='checkbox'?t.checked:t.value;return paint()}
   const d=await readFile(t);if(!d?.cat||!d.dog){close();return kitToast('That isn’t a My happy pet backup.')}
   if(S.home)reset();S={...S,...take(d),home:false};L=cleanLook(d.look);paint();save();close();$('rest').hidden=true;$('top').inert=$('acts').inert=false;paused=false;unwish();choose();kitToast('Your pets are back.')}};
@@ -408,25 +418,33 @@ const TOPICS=[
 ['Wishes, hearts and presents',['When your pet wants something, a bubble shows a picture of it. If you wait, the right button wiggles. Granting a wish gives an extra heart. There is no wrong answer.','Five hearts earn a present. Open the Gifts menu to put it on your pet, and tap it again to take it off.','Pause has a setting for how often the pet asks for things: a lot, a little or never.']],
 ['The clock and sleep',['The clock shows your pet’s own day, which lasts about 16 minutes. Nap time is at 1:00 and bedtime is at 8:00. Time stops when the app is closed or paused.']],
 ['Games and puzzles',['Under Fun, Game sits you both in the recliner with a jumping game you can’t lose. Puzzle turns pictures of your own pet into jigsaws with 4, 9 or 16 pieces.']],
-['Rooms, sound and voice',['The gear on the home screen has six rooms, and separate volumes for game sounds and the voice. Pause has the same button.','The music note turns all sound on or off. Tap any message to hear it again.','The letter A with sound waves on this screen reads it in your phone’s own voice. To change that voice or its speed, use your phone’s text-to-speech settings.']],
+['Rooms, sound and voice',['The gear on the home screen has six rooms, and separate volumes for game sounds and the voice. Pause has the same button.','Choose System, Light or Dark there too. System matches your phone. The rooms keep their own colors, except Sunny.','The music note turns all sound on or off. Tap any message to hear it again.','The letter A with sound waves on this screen reads it in your phone’s own voice. To change that voice or its speed, use your phone’s text-to-speech settings.']],
+['The Back button',['Your phone’s Back button pauses the game, or closes what’s open. In a puzzle or the walkthrough, it goes back a step.','From Pause, or from choosing a pet, press it twice to leave. Nothing is lost.']],
+['Feedback',['Tap the speech bubble, or <b>Feedback</b> on Pause. Children can use it too.','It can say which screen and settings you were using. You see it first, and can untick it.','You can add a picture of the screen. It goes only if you tick its box, and tapping it shows all of it first. Your pet’s name is covered.']],
 Vote.topic('<b>Vote on ideas</b> is in this grown-ups part.'),
-['Saving, backups and privacy',['Names, hearts, presents and settings are saved only on this device. There are no accounts, ads or tracking. Clearing the browser’s data erases the pets.','Text size and backup, in this part, can save a backup and bring it back on any phone.','If you send feedback, it includes your stars, your comment, the game’s version and a random number that stays the same for this game on this phone. It doesn’t include your name or email.',Vote.privacy]],
+['Saving, backups and privacy',['Names, hearts, presents and settings are saved only on this device. There are no accounts, ads or tracking. Clearing the browser’s data erases the pets.','Text size and backup, in this part, can save a backup and bring it back on any phone.','If you send feedback, it includes your stars, your comment, the game’s version and a random number that stays the same for this game on this phone. It also says which screen and settings you were using, unless you untick that. You can add a picture of the screen. It goes only if you tick its box, and your pet’s name is covered. Your name and email aren’t included.',Vote.privacy]],
 ['Installing and updates',['<button class="btn" type="button" data-do="install">Put it on your phone</button>','When there’s an update, a message says which version you have, which one is ready and the main change. It waits for the home screen or Pause, and installs only when you tap Update now.']]];
-ACTIONS.bighelp=()=>kitHelp(TOPICS);
+ACTIONS.bighelp=()=>{kitHelp(TOPICS);allSafe()};
 APP.invite='Try My happy pet, a gentle virtual pet for young children.';
 APP.thanks='With thanks to the makers of the Kokoro voice and the Fredoka font. Read aloud icon by Microsoft, from Fluent System Icons.';
-APP.busy=()=>(S.home&&!paused)||!$('tour').hidden||KS.open;
-let pend=false;APP.waiting=()=>{pend=true};const nudge=()=>{if(pend){pend=false;banner()}};
+APP.busy=()=>(S.home&&!paused)||!$('tour').hidden||popup();
+let pend=false;APP.waiting=()=>{pend=true};const nudge=()=>{if(pend){pend=false;Kit.banner()}};
 addEventListener('resize',place);$('tour').addEventListener('keydown',e=>{if(e.key=='Escape')tourEnd()});
 
 /* the old address hands the pets over in the link, after the #, so they never pass through a server. Every value is checked */
-function arrive(){const m=location.hash.match(/^#pets=([\w-]+)$/);if(!m)return null;history.replaceState(null,'',location.pathname+location.search);
+function arrive(){const m=location.hash.match(/^#pets=([\w-]+)$/);if(!m)return null;history.replaceState(history.state,'',location.pathname+location.search);
  try{const o=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(m[1].replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))));return{...take(o),home:!!o.home}}catch{return null}}
 /* only known fields and sensible values get in, from the old link or from a backup */
 function take(o){const n=(v,a,b,z)=>Number.isInteger(v)&&v>=a&&v<=b?v:z,one=q=>{const got=n(q?.got,0,WEAR.length,0);return{...fresh(),name:String(q?.name??'').replace(/[<>&\u200b]/g,'').slice(0,14),fur:n(q?.fur,0,2,0),got,wear:n(q?.wear,-1,got-1,-1),p:n(q?.p,0,5,0),mess:n(q?.mess,0,3,0)}};
   return{cur:o.cur=='dog'?'dog':'cat',toured:!!o.toured,cat:one(o.cat),dog:one(o.dog),vg:n(o.vg,0,100,70),vv:n(o.vv,0,100,70),size:n(o.size,2,4,3),sound:o.sound!==false,often:['lots','some','none'].includes(o.often)?o.often:'some',t:typeof o.t=='number'&&o.t>=0&&o.t<1e7?o.t:8,napped:n(o.napped,-1,1e6,-1)}}
 function start(){let s=Saves.read(KEY,x=>x?.cat&&x.dog);
  const from=arrive(),kept=s&&(s.cat?.got||s.dog?.got||s.cat?.p||s.dog?.p||s.cat?.name||s.dog?.name);if(from&&!kept)s=from;
- if(s?.cat&&s?.dog)S={...S,...s,cat:{...fresh(),...s.cat},dog:{...fresh(),...s.dog}};S.home?home(false):choose();if(!S.toured)tour(-1);const was=S.ver;delete S.ver;delete S.was;delete S.told;save();L=cleanLook(store.get('look'));paint();startUpdates(was)}
-start();
+ if(s?.cat&&s?.dog)S={...S,...s,cat:{...fresh(),...s.cat},dog:{...fresh(),...s.dog}};S.home?home(false):choose();if(!S.toured)tour(-1);const was=S.ver;delete S.ver;delete S.was;delete S.told;save();L=cleanLook(store.get('look'));paint();Kit.startUpdates(was)}
+/* ---- what Feedback can say about the game. Never the pets, their names or anything a child typed ---- */
+const screenName=()=>document.querySelector('#ksheet[open] #sheet-title')?.textContent||(!$('tour').hidden?ti<0?'Welcome':`Walkthrough, step ${ti-tmin+1} of ${TOUR.length-tmin}`:!S.home?'Choosing a pet':paused?'Pause':!$('puz').hidden?$('ppl').hidden?'Puzzle pictures':`Puzzle, ${S.size*S.size} pieces`:'Playing');
+APP.context=()=>`Screen: ${screenName()}.${S.home&&!$('tv').hidden?' TV game on.':''} Room: ${LOOKS[L.look]}, menus ${MODES[L.mode]}, text ${TEXTS[L.text]}${L.contrast?', high contrast':''}. Sound ${S.sound?`on, game sounds ${S.vg}, voice ${S.vv}`:'off'}. Asks for things: ${{lots:'a lot',some:'a little',none:'never'}[S.often]}.`;
+/* The picture for Feedback. The kit draws every shape of the pet, also ones inside a part that is hidden now, such as mud or closed eyes. So those are left out for a moment */
+APP.picture=()=>{const off=[...document.querySelectorAll('svg g *')].filter(e=>!e.getClientRects().length&&!e.style.display);for(const e of off)e.style.display='none';
+ try{return Snapshot.take('#update, #ktoast, #kfeed, #leave, #backnote, .working, .sr')?Snapshot.data():''}finally{for(const e of off){e.style.removeProperty('display');if(!e.getAttribute('style'))e.removeAttribute('style')}}};
+start();Back.start({back:goBack,depth});need();
 }
