@@ -3,13 +3,19 @@
 self.APP = {
   id: 'my-happy-pet',
   name: 'My happy pet',
-  version: '1.3.0',
+  version: '1.3.1',
   url: 'https://jimperry-panda2770.github.io/my-happy-pet/',
   // The address of the App Feedback script. It adds feedback and votes, and gives back only the ideas chosen for the voting list.
   inbox: 'https://script.google.com/macros/s/AKfycbxWFeZYZ_jLXmRfDBljal0DpfrA0Yle0DkfC4VlBH9cVe7kCep90bylw1IdiAhgvQhCvg/exec',
   // The page that lists all the apps. The menu and About this app link to it.
   more: 'https://jimperry-panda2770.github.io/app-list/',
   notes: [
+    { version: '1.3.1', date: 'December 30, 2026', main: 'Buttons no longer cover each other, and damaged pets are repaired.', items: [
+      'A present no longer covers the Food buttons on small phones, or with a phone on its side.',
+      'On the smallest phones, Help and Rooms and sound no longer cover “Choose your pet”, and Pause no longer covers the hearts.',
+      'With large words, the room names fit their pictures.',
+      'If part of a saved pet is ever damaged, the game repairs that part and keeps the rest. Before, it could get stuck.'
+    ] },
     { version: '1.3.0', date: 'December 30, 2026', main: 'Vote on what comes next.', items: [
       'Vote on ideas, in the grown-ups part: give a thumbs up or a thumbs down to ideas for the game. You have only a few thumbs up, so pick the ones you want most.',
       'The same screen shows what’s planned and what’s already here. The list can change every Sunday.',

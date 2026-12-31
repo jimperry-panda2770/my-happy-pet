@@ -34,7 +34,7 @@ pet: { name, fur, got, wear, p, mess, tum, over }
 
 ### Changing it is high risk
 
-What comes from a backup file or the old game's link goes through `take()`, which lets in only known parts and sensible values. What is already on the device doesn't go through it. Before any change:
+What comes from a backup file or the old game's link goes through `take()`, which lets in only known parts and sensible values. `mend()` checks what is already on the device with the same rules each time the game opens. It repairs only the parts that make no sense, and keeps parts it doesn't know. Before any change:
 
 1. Add a test that opens pets saved by the published version, and see it fail.
 2. Teach the game the new part, in `fresh()` and `take()` too. Keep reading the old one.

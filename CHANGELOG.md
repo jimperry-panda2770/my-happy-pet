@@ -7,6 +7,17 @@ Use these headings when they apply: Added, Changed, Fixed, Removed, Security, **
 
 Versions up to 1.3.0 were copied from `version.js` when this file was started.
 
+## [1.3.1] - 2026-12-30
+
+### Fixed
+- A present that is waiting no longer lies over the Food buttons on small phones, or with a phone on its side.
+- At 320 pixels wide, Help and Rooms and sound no longer cover "Choose your pet", and Pause no longer covers the hearts.
+- Room names fit their tiles with large words: two in a row instead of three.
+- Headings that open, and the litter box or grass, are at least 44 pixels tall.
+
+### Saved data
+- No change to what is stored. When the game opens, `mend()` checks the save on the device with the same rules as a backup. A part that makes no sense gets its starting value. Everything else stays as it was, also parts this version doesn't know. Before, a damaged part could leave the game stuck.
+
 ## [1.3.0] - 2026-12-30
 
 ### Changed

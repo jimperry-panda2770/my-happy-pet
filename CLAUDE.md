@@ -27,9 +27,9 @@ Commit titles start with the version when it changes: `v1.2.0: Add weekly totals
 ## Saved information: always
 1. Treat every change to what is saved as high risk. Read `docs/how-it-works.md` first.
 2. **The main storage name is `happy-pet-1`, without "my". The rest start with `my-happy-pet.`** Never rename any of them, or `id` in `version.js`. Children would lose their pets.
-3. This game has its own way of saving, in `game.js`. It has no upgrade steps: `start()` adds what is missing from `fresh()`. Keep it reading every older shape. Rename or remove nothing without Jim's yes for that exact change.
+3. This game has its own way of saving, in `game.js`. It has no upgrade steps: when the game opens, `mend()` adds what is missing and repairs what makes no sense. Keep it reading every older shape. Rename or remove nothing without Jim's yes for that exact change.
 4. Before changing the shape, add a test that opens a game saved by the published version. Keep `tests/samples.js` in the old shape for it.
-5. Anything from a file or a link goes through `take()`, which lets in only known parts and sensible values. Add a new part there too. A link never replaces a pet that someone already has.
+5. Anything from a file or a link goes through `take()`, which lets in only known parts and sensible values. Add a new part there too. `mend()` uses the same rules for what is already on the device, and keeps parts it doesn't know. A link never replaces a pet that someone already has.
 6. **Never suggest clearing site data, reinstalling or erasing to fix a problem.** Save a backup file first.
 7. Never call `localStorage.clear()`. All our apps share one web address, so it would erase the others too.
 

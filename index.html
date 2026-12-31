@@ -49,7 +49,7 @@ svg{display:block;overflow:visible}
 #bowl{left:50%;bottom:22%;width:min(36vw,20vh,190px);transform:translateX(-50%)}
 #toy{left:50%;bottom:22%;width:min(17vw,10vh,86px);margin-left:calc(min(17vw,10vh,86px)/-2)}
 #bowl.tub{width:min(80vw,44vh,440px);bottom:20.5%}
-#tray{position:absolute;left:2%;bottom:36.5%;width:min(25vw,170px);background:none;padding:0}
+#tray{position:absolute;left:2%;bottom:36.5%;width:min(25vw,170px);min-height:44px;background:none;padding:0}
 #job{position:absolute;left:50%;bottom:21%;width:min(88vw,460px);transform:translateX(-50%)}
 #room:has(#job:not([hidden])) #tray{visibility:hidden}
 #job button{position:absolute;bottom:50%;width:25%;padding:0;background:none}
@@ -75,7 +75,7 @@ svg{display:block;overflow:visible}
 #tv canvas{display:block;width:100%;border-radius:8px}
 .game #pet{transform:translateX(calc(-50% - 12vh)) scale(.62);transform-origin:50% 100%}.game #wish{visibility:hidden}
 #hand{left:50%;top:38%;width:78px;margin-left:-39px}
-#gift{position:absolute;left:50%;bottom:27%;width:min(48vw,230px);margin-left:calc(min(48vw,230px)/-2);background:none;padding:0;animation:jig .7s infinite alternate ease-in-out}
+#gift{position:absolute;left:50%;bottom:27%;width:min(48vw,230px);margin-left:calc(min(48vw,230px)/-2);background:none;padding:0;animation:jig .7s infinite alternate ease-in-out}@media(max-width:360px){#gift{bottom:33%}}@media(max-height:500px){#gift{left:auto;right:18%;bottom:46%;width:32vh;margin:0}}
 .bit{position:absolute;pointer-events:none;width:30px;margin:-15px}
 
 .breathe{transform-origin:200px 398px;animation:br 2.6s infinite alternate ease-in-out}
@@ -146,7 +146,7 @@ svg{display:block;overflow:visible}
 .round svg{width:28px}
 #pz{position:absolute;right:0;top:60px}#bar{position:relative}
 #meter{display:flex;align-items:center;gap:5px;background:var(--cream);border-radius:99px;padding:7px 14px}
-#meter svg{width:27px}
+#meter svg{width:27px}@media(max-width:360px){#meter{padding:7px 9px;min-height:41px}#meter svg{width:21px}}
 #say::after{content:"";display:inline-block;width:19px;height:17px;margin-left:7px;vertical-align:-2px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M2 8v6h4l6 5V3L6 8Z' fill='%23c9204e'/%3E%3Cpath d='M16 7q3 4 0 8M19 4q6 7 0 14' fill='none' stroke='%23c9204e' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat}
 #say.quiet::after{display:none}
 #say{cursor:pointer;margin-top:5px;background:#fff;color:var(--ink);border-radius:20px;padding:7px 17px;font-size:clamp(18px,1.125rem,24px);text-align:center;max-width:92%}
@@ -202,7 +202,7 @@ svg{display:block;overflow:visible}
 
 <style>
 #pick{position:fixed;inset:0;overflow:auto;background:var(--pat),var(--wall);padding:22px 16px 28px;display:grid;align-content:safe center;justify-items:center;gap:16px}
-#pick h2{margin:0;font-size:clamp(32px,8vw,50px);line-height:1.05;font-weight:600;color:var(--title);text-shadow:0 2px 0 var(--tsh);text-align:center;background:var(--wall);border-radius:18px;padding:2px 16px 6px}
+#pick h2{margin:0;font-size:clamp(32px,8vw,50px);line-height:1.05;font-weight:600;color:var(--title);text-shadow:0 2px 0 var(--tsh);text-align:center;background:var(--wall);border-radius:18px;padding:2px 16px 6px}@media(max-width:360px){#pick h2{max-width:calc(100vw - 148px);padding:2px 4px 6px}}
 #two{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;max-width:640px}
 #two button{background:#ffc53d;border-radius:30px;padding:22px 8px 12px;font-size:24px;font-weight:600;border:6px solid transparent}
 #two button+button{background:#ff8fab}
