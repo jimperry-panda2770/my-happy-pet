@@ -8,6 +8,7 @@
 | `npm run lint` | Common code mistakes and unsafe habits (ESLint) | Seconds |
 | `npm run check:pwa` | Manifest, icons, offline list, links, version, security policy | Seconds |
 | `npm run check:kit` | The shared kit wasn't changed inside this game | Seconds |
+| `npm run check:standards` | Which of our standards this game doesn't have yet. It only warns. See [Standards](https://github.com/jimperry-panda2770/PWA-Template/blob/main/docs/standards.md) | Seconds |
 | `npm run check:production` | Secrets, leftovers and size | Seconds |
 | `npm run test:unit` | That the checks themselves work | Seconds |
 | `npm run checks` | All of the above | About ten seconds |
@@ -23,6 +24,7 @@ There is no build, so "production build" means: serve the real files in a folder
 | File | Covers |
 | --- | --- |
 | `game.spec.js` | Choosing a pet, everything there is to do with it, wishes, hearts, presents, puzzles, the TV game, the clock, the walkthrough, settings, the grown-ups question, Help and sharing |
+| `walk.spec.js` | Read aloud and Feedback on every step of the walkthrough, and short messages that never cover a button |
 | `standards.spec.js` | The Back button, System, Light and Dark, Feedback on every screen, the picture for feedback, and names that are used twice on the page |
 | `data.spec.js` | Saved pets, damage, backups, pets brought over by the old link, full storage |
 | `feedback.spec.js` | Feedback, with a pretend answer, and exactly what is sent |

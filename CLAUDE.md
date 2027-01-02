@@ -49,9 +49,11 @@ Commit titles start with the version when it changes: `v1.2.0: Add weekly totals
 - Major: people have to do something, or it can't be undone. Minor: something new. Patch: a fix.
 
 ## What the game needs to keep
+`npm run check:standards` says which of our shared standards this game doesn't have yet. It only warns. The answers are in `scripts/standards-here.json`. **Only Jim decides that a standard isn't for this game.**
+
 - **The pet never gets sick or sad, and nothing is ever lost.** A wish never runs out, a wrong button is never wrong, and the TV game can't be lost.
 - Everything a child needs works without reading: pictures on the buttons, and a recorded voice that says each message. A new message needs a recording too, or its words in `QUIET`.
-- A walkthrough that rings one real thing at a time, also in Help under **Show me how to play**.
+- A walkthrough that rings one real thing at a time, also in Help under **Show me how to play**. Each step has a read aloud button that plays the recorded voice. It stays the game's own, not `Kit.walk()`.
 - Help with the version at the top. Help for grown-ups has a search box.
 - **Sharing, voting, backups and links go behind the grown-ups question.**
 - "Update ready: X to Y" with Update now, What's new and Later. It waits for the home screen or Pause. Nothing installs without a yes while the game is open.

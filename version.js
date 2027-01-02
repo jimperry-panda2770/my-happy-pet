@@ -3,7 +3,7 @@
 self.APP = {
   id: 'my-happy-pet',
   name: 'My happy pet',
-  version: '1.4.2',
+  version: '1.5.0',
   url: 'https://jimperry-panda2770.github.io/my-happy-pet/',
   // The address of the App Feedback script. It adds feedback and votes, and gives back only the ideas chosen for the voting list.
   inbox: 'https://script.google.com/macros/s/AKfycbxWFeZYZ_jLXmRfDBljal0DpfrA0Yle0DkfC4VlBH9cVe7kCep90bylw1IdiAhgvQhCvg/exec',
@@ -12,9 +12,16 @@ self.APP = {
   // The words beside the box for app details in Feedback.
   contextLabel: 'Include where I was in the game',
   qr: 'qr.svg',
+  // In the room, short messages stay above these buttons. menus.css places them on the other screens.
+  above: '#btns',
   // These need the grown-ups question. Feedback doesn't, so children can use it too.
   grownUps: { actions: ['vote', 'share', 'sharelink', 'apps', 'install', 'grownset', 'bksave'], text: 'This part has voting, sharing, backups and help for grown-ups.' },
   notes: [
+    { version: '1.5.0', date: 'January 1, 2027', main: 'Short messages no longer cover buttons, and How to play has a read aloud button.', items: [
+      'Messages such as Press back again to leave now stay clear of the buttons. Tap one to close it, or have it read aloud.',
+      'Every step of How to play has the letter A with sound waves. Tap it to hear the step again, also with the sound off.',
+      'The same letter A is now on the messages about your pet, in place of the speaker. Tap the message to hear it again, as before.'
+    ] },
     { version: '1.4.2', date: 'December 31, 2026', main: 'From Pause, the picture in Feedback shows your game.', items: [
       'When you send feedback from Pause and add a picture, it shows your pet’s room instead of the Pause screen.',
       'Your pet’s name is still covered, and it still goes only if you tick its box.'
