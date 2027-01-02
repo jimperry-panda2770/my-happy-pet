@@ -7,6 +7,22 @@ Use these headings when they apply: Added, Changed, Fixed, Removed, Security, **
 
 Versions up to 1.3.0 were copied from `version.js` when this file was started.
 
+## [1.5.0] - 2027-01-01
+
+### Added
+- A read aloud button on every step of the walkthrough. It plays the recorded voice, also with the sound off, because someone asked for it.
+- `npm run check:standards`, with this game's answers in `scripts/standards-here.json`. It only warns. The workflow and skills use it.
+
+### Changed
+- Shared kit **2.3.1**, from 2.2.1. The walkthrough stays the game's own, because it rings the real things on the screen.
+- The bubble with messages about the pet shows the letter A with sound waves, not a speaker.
+
+### Fixed
+- Short messages and "Press back again to leave" covered buttons in the room, on Pause and while choosing a pet.
+
+### Saved data
+- No change.
+
 ## [1.4.2] - 2026-12-31
 
 ### Changed

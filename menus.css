@@ -10,7 +10,7 @@
 :root[data-contrast=high] { --kit-bg: light-dark(#fff, #000); --kit-ink: light-dark(#000, #fff); --kit-soft: var(--kit-ink); --kit-line: var(--kit-ink); --kit-edge: var(--kit-ink); --kit-main: light-dark(#000, #ffe100); --kit-on: light-dark(#fff, #000); --kit-focus: var(--kit-ink); --tile: var(--kit-bg); }
 /* Pause and the walkthrough */
 #rest > div, #card { background: var(--kit-bg); color: var(--kit-ink); }
-#rest :is(.rb, #often) button, #tb button:not(#tn), #card .talk { background: var(--tile); color: var(--kit-ink); }
+#rest :is(.rb, #often) button, #tb button:not(#tn), #card :is(.talk, .hear) { background: var(--tile); color: var(--kit-ink); }
 #rest #often [aria-pressed=true] { background: #ffc53d; color: #43203a; }
 #rest .rb { display: grid; grid-template-columns: 1fr 1fr; }
 #rest .rb button:first-child { grid-column: 1 / -1; }
@@ -18,11 +18,20 @@
 /* The speech bubble for Feedback */
 .talk svg { width: 27px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 #tr { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 46px; }
-#tr #dots { flex: 1; flex-wrap: wrap; justify-content: center; }
-#card .talk { flex: none; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; padding: 0; }
+#tr #dots { flex: 1; gap: 4px; flex-wrap: wrap; justify-content: center; }
+#card .hear svg { width: 27px; height: 27px; }
+#card :is(.talk, .hear) { flex: none; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; padding: 0; }
 /* Choosing a pet: the buttons are in a row of their own, so they never cover the title */
 #corner { display: flex; gap: 10px; width: 100%; max-width: 900px; }
 #corner #gear { margin-left: auto; }
+/* Short messages from the kit. In the room they stay above its buttons (above in version.js). On Pause they cover the title, and while choosing a pet they go between the corner buttons and the pets. */
+#ktoast, #backnote { font-size: min(1em, 20px); line-height: 1.2; }
+#ktoast button { width: 44px; height: 44px; margin-block: -8px; }
+#ktoast svg { width: 24px; height: 24px; }
+body:not(:has(dialog[open])):has(#rest:not([hidden])) :is(#ktoast, #backnote) { top: 12px; bottom: auto; }
+body:not(:has(dialog[open])):has(#pick:not([hidden])) :is(#ktoast, #backnote) { top: 70px; bottom: auto; }
+@media (max-height: 700px) and (max-width: 500px) { body:has(#pick:not([hidden])) :is(#ktoast, #backnote) { top: 66px; padding-block: 6px; font-size: 16px; } }
+@media (orientation: landscape) and (max-height: 500px) { body:not(:has(dialog[open])):has(#room:not([hidden])) :is(#ktoast, #backnote) { top: 12px; bottom: auto; } }
 /* The pictures of the rooms */
 #ksheet .looks { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 :is(html[data-text=xl], html[data-text=xxl]) #ksheet .looks { grid-template-columns: 1fr 1fr; }

@@ -109,7 +109,7 @@ let ac,loop,vol=1,bus,vox;
 /* two volumes: bus = purrs, barks and game sounds; vox = the voice. Sounds dip while the voice talks */
 function mix(){bus=ac.createGain();vox=ac.createGain();const c=ac.createDynamicsCompressor();bus.connect(ac.destination);vox.connect(c).connect(ac.destination);level()}
 function level(){if(bus){bus.gain.cancelScheduledValues(0);bus.gain.value=S.vg/70;vox.gain.value=S.vv/70*2}}
-function A(){if(!S.sound)return;try{ac??=new(window.AudioContext||webkitAudioContext)();if(!bus)mix();if(ac.state!='running')ac.resume();return ac}catch{}}
+function A(asked){if(!S.sound&&!asked)return;try{ac??=new(window.AudioContext||webkitAudioContext)();if(!bus)mix();if(ac.state!='running')ac.resume();return ac}catch{}}
 const env=(t,v,d)=>{const g=ac.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v*vol,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);g.connect(bus);return g};
 function tone(type,pts,d,v,filt,at=0){if(!A())return;const t=ac.currentTime+at,o=ac.createOscillator(),g=env(t,v,d);o.type=type;pts.forEach((f,i)=>i?o.frequency.linearRampToValueAtTime(f,t+d*i/(pts.length-1)):o.frequency.setValueAtTime(f,t));
  if(filt){const b=ac.createBiquadFilter();b.type='bandpass';b.Q.value=2;filt.forEach((f,i)=>i?b.frequency.linearRampToValueAtTime(f,t+d*i/(filt.length-1)):b.frequency.setValueAtTime(f,t));o.connect(b).connect(g)}else o.connect(g);o.start(t);o.stop(t+d+.05)}
@@ -148,8 +148,8 @@ async function parts1(p){const m=p.match(/^(.*?)\u200b(.*?)\u200b(.*)$/);if(!m)r
 const ready=()=>{const n=slug(nm());pack('common');pack(FULL.includes(n)?n:S.cur=='cat'?'your-kitty':'your-puppy')};
 function hush(){vid++;clearTimeout(vt);for(const x of on)try{x.stop()}catch{}on=[];if(bus){bus.gain.cancelScheduledValues(0);bus.gain.setTargetAtTime(S.vg/70,ac.currentTime,.1)}}
 function voice(t,parts){hush();if(S.sound&&!QUIET.has(t))vt=setTimeout(()=>talk(t,parts),70)}
-async function talk(t,parts){const id=vid;if(!S.vv||!A())return;const bs=await Promise.all((parts||[t]).map(parts1));
- if(id!=vid||!S.sound)return;let at=ac.currentTime+.02;for(const b of bs)if(b){const x=ac.createBufferSource();x.buffer=b;x.connect(vox);x.start(at);on.push(x);at+=b.duration+.02}
+async function talk(t,parts,asked){const id=vid;if(!S.vv||!A(asked))return;const bs=await Promise.all((parts||[t]).map(parts1));
+ if(id!=vid||!S.sound&&!asked)return;let at=ac.currentTime+.02;for(const b of bs)if(b){const x=ac.createBufferSource();x.buffer=b;x.connect(vox);x.start(at);on.push(x);at+=b.duration+.02}
  const q=bus.gain,v=S.vg/70;q.cancelScheduledValues(0);q.setTargetAtTime(v*.4,ac.currentTime,.05);q.setTargetAtTime(v,at,.15)}
 /* the pet's own day: one hour passes every 40 seconds, only while the app is open and not paused */
 const hr=()=>S.t%24,night=()=>hr()>=20||hr()<6,due=()=>night()||(hr()>=13&&hr()<16&&S.napped!=Math.floor(S.t/24));
@@ -394,7 +394,8 @@ function step(i){ti=i;const hi=i<0,last=i==TOUR.length-1;if(i>=ROOM&&!S.home)hom
  if(!hi&&TOUR[i][0]&&i<ROOM)document.querySelector(TOUR[i][0]).scrollIntoView({block:'center'});place();requestAnimationFrame(place);if(!hi)voice(t);$('tn').focus({preventScroll:true});need()}
 function tour(i){paused=true;if(S.home){reset();unwish()}tmin=S.home?ROOM:0;$('tour').hidden=false;step(i)}
 function tourEnd(){hush();S.toured=true;$('tour').hidden=true;$('pick').inert=$('room').inert=false;paused=false;if(S.home){$('wish').hidden=true;lastAct=Date.now();wishEnd=Date.now()-GAP.some+12000;say(`${name()} is happy to see you!`);speak();hop(1);cheer(1500)}save()}
-$('tn').onclick=()=>ti<0?step(tmin):ti==TOUR.length-1?tourEnd():step(ti+1);$('tk').onclick=()=>step(ti-1);$('ts').onclick=tourEnd;$('tt').onclick=()=>voice($('tt').textContent);
+$('tn').onclick=()=>ti<0?step(tmin):ti==TOUR.length-1?tourEnd():step(ti+1);$('tk').onclick=()=>step(ti-1);$('ts').onclick=tourEnd;$('tt').onclick=$('ta').onclick=()=>{hush();talk($('tt').textContent,null,true)}; // asked for, so it speaks with the sound off too
+$('ta').innerHTML=Kit.icon('aloud');
 /* ---- menus for children and for grown-ups. The game waits while one is open ---- */
 const LOOKS={sunny:'Sunny',garden:'Garden',seaside:'Seaside',bedtime:'Bedtime',snow:'Snow',fantastic:'Fantastic'};
 let L={look:'sunny',text:'normal',mode:'auto',contrast:false};
